@@ -8,7 +8,7 @@
 
 [![CI](https://img.shields.io/github/actions/workflow/status/P0achedE99/agent-mate/ci.yml?label=CI)](https://github.com/P0achedE99/agent-mate/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0%20with%20Additional%20Terms-blue.svg)](LICENSE)
-[![在线站点](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E7%AB%99%E7%82%B9-ai.agent--mate.top-4f46e5.svg)](https://ai.agent-mate.top)
+[![在线站点](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E7%AB%99%E7%82%B9-www.agent--mate.top-4f46e5.svg)](https://www.agent-mate.top)
 
 AgentMate is a self-hosted personal AI agent assistant with a web app and an Android client. Its agents stream answers, search the web, call custom HTTP tools and MCP servers, answer questions with citations from your own documents, keep long-term memories, run scheduled automations, pursue goals as background sub-agents, and help with daily trivia such as todos, expenses and voice notes. The backend is a modular Go monolith (Gin + GORM + PostgreSQL/pgvector + Redis + RabbitMQ + MinIO) shipped as one API server and one async worker; the web app is Vue 3 + TypeScript + Vite + Tailwind CSS, and the Android app is Kotlin + Jetpack Compose. Licensed under Apache-2.0 with additional terms — see [许可](#许可).
 
@@ -196,7 +196,7 @@ cd mobile/android
 - **二进制 + systemd + 宿主机 nginx + Let's Encrypt**：见 [deploy/README-production.md](deploy/README-production.md)，含「全新服务器从零上线」完整流程与上线前清单
 - **单机 Docker Compose**（中间件、接口服务、Worker、网站、TLS 网关一套起齐）：见 [deploy/compose/README.md](deploy/compose/README.md)
 
-在线站点：<https://ai.agent-mate.top>（对象存储 `oss.agent-mate.top`，产品介绍页 <https://www.agent-mate.top>）。
+在线站点：<https://www.agent-mate.top>。
 
 ## 文档索引
 
