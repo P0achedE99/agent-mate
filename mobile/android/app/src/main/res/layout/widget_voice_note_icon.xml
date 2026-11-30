@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 「口述速记」小组件（1×1）：居中 52dp 圆形麦克风按钮（主色） -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_voice_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="4dp"
+    android:background="@drawable/widget_card_bg">
+
+    <ImageView
+        android:id="@+id/widget_voice_button"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_gravity="center"
+        android:background="@drawable/widget_voice_button_bg"
+        android:src="@drawable/widget_mic"
+        android:scaleType="center"
+        android:contentDescription="@string/widget_voice_note_record_cd" />
+</FrameLayout>

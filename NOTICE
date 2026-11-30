@@ -1,0 +1,18 @@
+AgentMate
+Copyright (c) 黄景豪
+
+本文件用途遵循 LICENSE（Apache License 2.0 + 附加条款）第 4(d) 条关于
+NOTICE 文件的规定；本文件内容不修改 LICENSE。
+
+── 品牌与商标 ──────────────────────────────────────────────
+
+「AgentMate」名称、Logo 与应用图标，以及 docs/branding/ 与
+scripts/branding/ 目录下的视觉资产，为版权所有者所有，不随 LICENSE
+（Apache License 2.0 + 附加条款）授权。除 LICENSE 附加条款第 2 条允许的
+如实、非误导性来源说明外，使用前述名称与资产需另行获得书面许可。
+
+── 第三方组件 ──────────────────────────────────────────────
+
+本软件引用的第三方组件保持其各自许可，不受 LICENSE 附加条款约束。
+各端依赖的许可清单见仓库根目录的 THIRD_PARTY_LICENSES.md。
+

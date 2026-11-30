@@ -1,0 +1,14 @@
+{
+  "name": "@agentmate/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AgentMate 设计令牌：tokens.json 是唯一事实来源，构建产出 tokens.css",
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./tokens.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  }
+}

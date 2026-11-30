@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 「待办」小组件元数据：2×2 到 4×4、横纵可调，默认 2×2。
+     min*/minResize* 按 70×n−30 换算，maxResize* 留出宽格桌面的 4×4 上界；数据靠
+     应用内变化信号与周期 Worker（≥30 分钟、联网约束）刷新，添加/重排时由
+     onUpdate 先渲染本地快照——不配系统周期更新（updatePeriodMillis=0），
+     进程未运行时初始布局展示占位文案，首次渲染后由三态接管 -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="110dp"
+    android:maxResizeWidth="400dp"
+    android:maxResizeHeight="460dp"
+    android:updatePeriodMillis="0"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:initialLayout="@layout/widget_todo"
+    android:previewLayout="@layout/widget_todo_preview"
+    android:description="@string/widget_todo_description"
+    tools:targetApi="s" />

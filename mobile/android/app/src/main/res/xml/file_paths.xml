@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 导出记忆等临时文件的分享路径（FileProvider），只暴露缓存目录下的 exports/ -->
+<paths>
+    <cache-path
+        name="exports"
+        path="exports/" />
+</paths>

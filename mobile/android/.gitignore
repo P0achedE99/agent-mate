@@ -1,0 +1,7 @@
+# 本地 SDK 路径，不进版本库
+local.properties
+
+# Gradle
+.gradle/
+build/
+.kotlin/

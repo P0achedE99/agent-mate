@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English counterparts of strings_settings.xml; must stay in pair to satisfy lint MissingTranslation -->
+<resources>
+    <string name="devices_login_time">Signed in: %1$s</string>
+    <string name="devices_last_active">Last active: %1$s</string>
+
+    <string name="settings_action_back">Back</string>
+
+    <string name="change_password_current">Current password</string>
+    <string name="change_password_initial_hint">Initial password from your administrator</string>
+    <string name="change_password_save_and_start">Save and start</string>
+
+    <!-- Personalization: color mode / interface size / chat background (local-only prefs) -->
+    <string name="settings_personalization">Personalization</string>
+    <string name="personalization_color_mode">Color scheme</string>
+    <string name="personalization_color_mode_wallpaper">Follow wallpaper</string>
+    <string name="personalization_color_mode_wallpaper_desc">Dynamic color from the system wallpaper (Android 12+)</string>
+    <string name="personalization_color_mode_brand">Brand default</string>
+    <string name="personalization_color_mode_brand_desc">Use the AgentMate brand colors</string>
+    <string name="personalization_color_mode_custom">Custom</string>
+    <string name="personalization_color_mode_custom_desc">Pick a primary and a secondary color</string>
+    <string name="personalization_primary_color">Primary color</string>
+    <string name="personalization_secondary_color">Secondary color</string>
+    <string name="personalization_ui_size">Interface size</string>
+    <string name="personalization_ui_size_small">Small</string>
+    <string name="personalization_ui_size_medium">Medium</string>
+    <string name="personalization_ui_size_large">Large</string>
+    <string name="personalization_chat_background">Chat background</string>
+    <string name="personalization_chat_background_desc">Applies to the conversation message area only; brightness, blur and dim overlay are adjustable</string>
+    <string name="personalization_chat_background_pick">Choose image</string>
+    <string name="personalization_chat_background_reset">Reset to default</string>
+    <string name="personalization_chat_background_importing">Importing…</string>
+    <string name="personalization_chat_background_import_failed">Failed to import the image, please try another one</string>
+    <string name="personalization_brightness">Brightness</string>
+    <string name="personalization_blur">Blur</string>
+    <string name="personalization_dim">Dim overlay</string>
+    <string name="personalization_percent_value">%1$d%%</string>
+    <string name="personalization_dp_value">%1$d dp</string>
+    <string name="personalization_brightness_value">%1$d</string>
+    <string name="personalization_preview_user">Sample message</string>
+    <string name="personalization_preview_assistant">This is a sample reply to preview text readability over the background image and its dim overlay.</string>
+    <string name="personalization_color_picker_title">Pick a color</string>
+    <string name="personalization_color_presets">Presets</string>
+    <string name="personalization_color_hex">Hex value</string>
+    <string name="personalization_color_hex_invalid">Invalid hex color</string>
+    <string name="personalization_color_saturation">Saturation</string>
+    <string name="personalization_color_lightness">Lightness</string>
+    <string name="chat_background_description">Chat background image</string>
+    <string name="cd_color_swatch">Color swatch</string>
+
+    <!-- Chat preferences (user-level, stored on the server): reply tone + debug mode;
+         one Save at the bottom submits all preference keys together -->
+    <string name="settings_entry_chat_prefs">Chat preferences</string>
+    <string name="chat_prefs_title">Chat preferences</string>
+    <string name="chat_prefs_subtitle">These settings apply to all your conversations.</string>
+    <string name="chat_prefs_tone_title">Reply tone</string>
+    <string name="chat_prefs_tone_subtitle">The overall tone of AI replies; it can adapt to the state in your messages.</string>
+    <string name="chat_prefs_tone_auto">Adaptive</string>
+    <string name="chat_prefs_tone_auto_desc">Adjust the tone automatically based on the state in my messages</string>
+    <string name="chat_prefs_tone_warm">Warm</string>
+    <string name="chat_prefs_tone_warm_desc">Chat like a friend, relaxed and with warmth</string>
+    <string name="chat_prefs_tone_professional">Professional</string>
+    <string name="chat_prefs_tone_professional_desc">Well structured, precise and restrained wording</string>
+    <string name="chat_prefs_tone_concise">Concise</string>
+    <string name="chat_prefs_tone_concise_desc">Straight to the point, no detours</string>
+    <string name="chat_prefs_tone_playful">Playful</string>
+    <string name="chat_prefs_tone_playful_desc">Light and witty, with an occasional small joke</string>
+    <string name="chat_prefs_tone_gentle">Gentle</string>
+    <string name="chat_prefs_tone_gentle_desc">Soft tone, detailed and patient explanations</string>
+    <string name="chat_prefs_tone_custom">Custom</string>
+    <string name="chat_prefs_tone_custom_desc">Describe the tone you want in one sentence</string>
+    <string name="chat_prefs_tone_custom_label">Tone description</string>
+    <string name="chat_prefs_tone_custom_placeholder">e.g. Like a patient mountain guide, encouraging but not overly enthusiastic</string>
+    <string name="chat_prefs_tone_custom_required">Fill in the tone description when Custom is selected</string>
+    <string name="chat_prefs_char_counter">%1$d/100</string>
+    <string name="chat_prefs_scope_hint">Applies to all conversations including the main one; an agent with its own tone setting takes precedence.</string>
+    <string name="chat_prefs_saved">Chat preferences saved</string>
+    <!-- Debug mode (second card on the chat preferences page); description matches the web client -->
+    <string name="chat_prefs_debug_title">Debug mode</string>
+    <string name="chat_prefs_debug_hint">When on, each reply records a run trace: which parts make up the prompt sent to the model, which memories and knowledge were used, and each model round\'s duration with tool arguments and results. View it via \"Run trace\" under a message; visible only to you. When off, nothing new is recorded and recorded traces become unavailable.</string>
+</resources>

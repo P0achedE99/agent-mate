@@ -1,0 +1,269 @@
+# ============================================================
+# AgentMate 生产部署（单机、全容器）
+#
+# 一个服务器一套：Postgres(pgvector) / Redis / RabbitMQ / MinIO / 接口 / Worker /
+# 网站 / 对外网关(nginx, TLS)。只有网关对外发布 80 与 443。
+# 用法见同目录 README.md；全部密钥放同目录 .env（不入 git，模板 .env.example）。
+#
+#   cd deploy/compose && cp .env.example .env && vim .env
+#   docker compose up -d --build
+# ============================================================
+
+name: agentmate
+
+x-app-build: &app-build
+  context: ../../server
+  dockerfile: ../deploy/compose/Dockerfile.server
+
+# 接口与 Worker 共用同一份环境（与 deploy/agentmate.env.example 的变量一一对应；
+# 密钥从 .env 插值进来）。容器里要监听 0.0.0.0 才能被同网络的网关访问到。
+x-app-env: &app-env
+  TZ: Asia/Shanghai
+  AGENTMATE_SERVER_HOST: 0.0.0.0
+  AGENTMATE_SERVER_PORT: "18090"
+  AGENTMATE_SERVER_BASE_URL: ${AGENTMATE_BASE_URL:?请在 .env 里填 AGENTMATE_BASE_URL（https://你的域名）}
+  # 可信代理 = 本 compose 的内网网段（网关与其它容器都在里面），真实 IP 从 X-Forwarded-For 取
+  AGENTMATE_SERVER_TRUSTED_PROXIES_JSON: '["172.28.0.0/16"]'
+  AGENTMATE_DEPLOYMENT_PRODUCTION: "true"
+  AGENTMATE_JWT_SECRET_KEY: ${JWT_SECRET_KEY:?请在 .env 里填 JWT_SECRET_KEY（至少 32 字符）}
+  AGENTMATE_JWT_ACCESS_TOKEN_TTL: 2h
+  AGENTMATE_JWT_REFRESH_TOKEN_TTL: 720h
+  AGENTMATE_SECURITY_ENCRYPT_KEY: ${ENCRYPT_KEY:?请在 .env 里填 ENCRYPT_KEY（32 字节的 base64）}
+  AGENTMATE_SECURITY_GLOBAL_RATE_CAPACITY: "240"
+  AGENTMATE_SECURITY_GLOBAL_RATE_PER_SECOND: "8"
+  AGENTMATE_CORS_ALLOWED_ORIGINS_JSON: "[\"${AGENTMATE_BASE_URL}\"]"
+  AGENTMATE_CORS_ALLOW_CREDENTIALS: "true"
+  AGENTMATE_DATABASE_HOST: postgres
+  AGENTMATE_DATABASE_PORT: "5432"
+  AGENTMATE_DATABASE_USER: agentmate
+  AGENTMATE_DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?请在 .env 里填 POSTGRES_PASSWORD}
+  AGENTMATE_DATABASE_NAME: agentmate
+  # 容器内网没有 TLS：prefer 先试 TLS 再回退明文，同时满足生产守卫的「非 disable」
+  AGENTMATE_DATABASE_SSLMODE: prefer
+  AGENTMATE_DATABASE_MAX_OPEN_CONNS: "20"
+  AGENTMATE_DATABASE_MAX_IDLE_CONNS: "5"
+  AGENTMATE_DATABASE_CONN_MAX_LIFETIME: 30m
+  AGENTMATE_REDIS_HOST: redis
+  AGENTMATE_REDIS_PORT: "6379"
+  AGENTMATE_REDIS_PASSWORD: ${REDIS_PASSWORD:?请在 .env 里填 REDIS_PASSWORD}
+  AGENTMATE_REDIS_DB: "0"
+  AGENTMATE_REDIS_KEY_PREFIX: "am:"
+  AGENTMATE_REDIS_POOL_SIZE: "20"
+  AGENTMATE_RABBITMQ_HOST: rabbitmq
+  AGENTMATE_RABBITMQ_PORT: "5672"
+  AGENTMATE_RABBITMQ_USER: agentmate
+  AGENTMATE_RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?请在 .env 里填 RABBITMQ_PASSWORD}
+  AGENTMATE_RABBITMQ_VHOST: agentmate
+  # 后端走内网直连 MinIO；预签名地址用同域名的 /agentmate/ 前缀（网关原样转发）
+  AGENTMATE_OSS_ENDPOINT: minio:9000
+  AGENTMATE_OSS_ACCESS_KEY: agentmate
+  AGENTMATE_OSS_SECRET_KEY: ${OSS_SECRET_KEY:?请在 .env 里填 OSS_SECRET_KEY（MinIO 专用用户的密钥，至少 8 位）}
+  AGENTMATE_OSS_BUCKET: agentmate
+  AGENTMATE_OSS_EXTERNAL_ENDPOINT: ${AGENTMATE_BASE_URL}
+  AGENTMATE_OSS_USE_SSL: "false"
+  AGENTMATE_WORKER_QUEUE_CONCURRENCY_JSON: '{}'
+  AGENTMATE_AGENT_MAX_TOOL_ROUNDS: "20"
+  AGENTMATE_AGENT_SUBAGENT_CONCURRENCY: "2"
+  AGENTMATE_AGENT_SUBAGENT_MAX_ROUNDS: "20"
+  AGENTMATE_LOG_LEVEL: info
+  AGENTMATE_LOG_FORMAT: json
+  AGENTMATE_BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:?请在 .env 里填 BOOTSTRAP_ADMIN_EMAIL}
+  AGENTMATE_BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:?请在 .env 里填 BOOTSTRAP_ADMIN_PASSWORD}
+  # 首次启动写入管理员账号的预置渠道（JSON 数组）；不需要就留空数组
+  AGENTMATE_BOOTSTRAP_DEFAULT_PROVIDERS_JSON: '${BOOTSTRAP_DEFAULT_PROVIDERS_JSON:-[]}'
+  # 后端自己会去取预签名地址（图片附件先取回再发给模型）：api / worker 两个服务
+  # 用 extra_hosts 把站点域名解析到宿主机（网关把 443 发布在宿主机上），不依赖公网回环
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: agentmate
+      POSTGRES_USER: agentmate
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U agentmate -d agentmate"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    # 密码经环境变量传入命令行，不写进文件
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$REDIS_PASSWORD\""]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$REDIS_PASSWORD\" --no-auth-warning ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: agentmate
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+      RABBITMQ_DEFAULT_VHOST: agentmate
+    volumes:
+      - mq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 6
+    # 管理界面只绑在本机回环，需要时用 SSH 隧道看：ssh -L 15672:127.0.0.1:15672 服务器
+    ports:
+      - "127.0.0.1:15672:15672"
+
+  minio:
+    # 官方 minio/minio 在国内的镜像站拉不到，沿用开发依赖里验证过的社区构建
+    # （固定 digest，入口换成原版 minio 二进制）
+    image: bitnamilegacy/minio@sha256:451fe6858cb770cc9d0e77ba811ce287420f781c7c1b806a386f6896471a349c
+    restart: unless-stopped
+    entrypoint: ["minio"]
+    command: server /bitnami/minio/data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: agentmate
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      MC_CONFIG_DIR: /tmp/mc
+    volumes:
+      - minio_data:/bitnami/minio/data
+    healthcheck:
+      test: ["CMD-SHELL", "mc alias set hc http://127.0.0.1:9000 $$MINIO_ROOT_USER $$MINIO_ROOT_PASSWORD >/dev/null 2>&1 && mc ready hc"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+  # 一次性：建私有桶 agentmate，并给应用建一个只能读写这个桶的专用用户
+  # （应用不用 root 密钥，泄露面最小；每次启动都跑一遍，命令都是幂等的）
+  minio-init:
+    image: bitnamilegacy/minio@sha256:451fe6858cb770cc9d0e77ba811ce287420f781c7c1b806a386f6896471a349c
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MC_CONFIG_DIR: /tmp/mc
+      MINIO_ROOT_USER: agentmate
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+      OSS_ACCESS_KEY: agentmate
+      OSS_SECRET_KEY: ${OSS_SECRET_KEY}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        mc alias set local http://minio:9000 "$$MINIO_ROOT_USER" "$$MINIO_ROOT_PASSWORD"
+        mc mb --ignore-existing local/agentmate
+        mc anonymous set private local/agentmate
+        printf '%s\n' '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["s3:GetObject","s3:PutObject","s3:DeleteObject","s3:ListBucket","s3:GetBucketLocation"],"Resource":["arn:aws:s3:::agentmate","arn:aws:s3:::agentmate/*"]}]}' > /tmp/policy.json
+        mc admin user add local "$$OSS_ACCESS_KEY" "$$OSS_SECRET_KEY" || true
+        mc admin policy create local agentmate-rw /tmp/policy.json || true
+        mc admin policy attach local agentmate-rw --user "$$OSS_ACCESS_KEY" || true
+        echo "minio 初始化完成"
+    stop_grace_period: 1s
+    restart: "no"
+
+  api:
+    build: *app-build
+    image: agentmate-server:latest
+    restart: unless-stopped
+    command: ["--migrate"]
+    environment: *app-env
+    extra_hosts:
+      - "${AGENTMATE_DOMAIN:?请在 .env 里填 AGENTMATE_DOMAIN（不带 https://）}:host-gateway"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:18090/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  worker:
+    build: *app-build
+    image: agentmate-server:latest
+    restart: unless-stopped
+    entrypoint: ["/opt/agentmate/agentmate-worker"]
+    environment: *app-env
+    extra_hosts:
+      - "${AGENTMATE_DOMAIN:?请在 .env 里填 AGENTMATE_DOMAIN（不带 https://）}:host-gateway"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:18091/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
+  web:
+    build:
+      context: ../../web
+      dockerfile: ../deploy/compose/Dockerfile.web
+    image: agentmate-web:latest
+    restart: unless-stopped
+    volumes:
+      - ./nginx/web.conf:/etc/nginx/conf.d/default.conf:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  gateway:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+      web:
+        condition: service_healthy
+    environment:
+      # nginx 官方镜像会用 envsubst 渲染 /etc/nginx/templates/*.template
+      NGINX_DOMAIN: ${AGENTMATE_DOMAIN}
+      NGINX_CSP: >-
+        default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';
+        img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:;
+        connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self';
+        form-action 'self'; frame-ancestors 'none'
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/gateway.conf.template:/etc/nginx/templates/default.conf.template:ro
+      # 证书放这里：fullchain.pem 与 privkey.pem（见 README 第 4 步）
+      - ./certs:/etc/nginx/certs:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+networks:
+  default:
+    ipam:
+      config:
+        # 固定网段，与 AGENTMATE_SERVER_TRUSTED_PROXIES_JSON 对应
+        - subnet: 172.28.0.0/16
+
+volumes:
+  pg_data:
+  redis_data:
+  mq_data:
+  minio_data:

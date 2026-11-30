@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 「口述速记」小组件元数据：1×1 到 2×2、横纵可调，默认 2×1。
+     min*/minResize* 按 70×n−30 换算，maxResize* 留出宽格桌面的 2 格上界且不越过
+     设计档（高度 240dp 在 70dp 格封顶 3-4 行）；图标档布局需 60dp、条形档需 64dp，
+     故 minHeight/minResizeHeight 取 64dp 而非一格地板 40dp；卡片上的「最近一条
+     速记」相对时间随时间变旧，靠应用回前台重绘 + 30 分钟系统周期更新兜底
+     （updatePeriodMillis 最小合法值 1800000） -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:minWidth="110dp"
+    android:minHeight="64dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="1"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="64dp"
+    android:maxResizeWidth="200dp"
+    android:maxResizeHeight="240dp"
+    android:updatePeriodMillis="1800000"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:initialLayout="@layout/widget_voice_note"
+    android:previewLayout="@layout/widget_voice_note_preview"
+    android:description="@string/widget_voice_note_description"
+    tools:targetApi="s" />

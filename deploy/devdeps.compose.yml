@@ -1,0 +1,116 @@
+# ============================================================
+# AgentMate 本机开发依赖栈
+#
+# 端口与 server/config/config.example.yaml 的开发默认值一一对应，
+# 且刻意避开 Nucleus 在本机占用的端口：
+#   postgres(pgvector) 5433 / redis 6380 / rabbitmq AMQP 5674 管理台 15674
+#   minio 9100（控制台 9101）
+#
+# 启动: docker compose -f deploy/devdeps.compose.yml up -d
+# 查看: docker compose -f deploy/devdeps.compose.yml ps   # 四个服务应 healthy
+# 开发用的弱口令直接写在文件里，只限本机使用，不用于生产。
+# ============================================================
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: agentmate
+      POSTGRES_USER: agentmate
+      POSTGRES_PASSWORD: agentmate_dev
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - agentmate_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U agentmate -d agentmate"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: >
+      redis-server
+      --appendonly yes
+      --requirepass "agentmate_dev"
+    ports:
+      - "127.0.0.1:6380:6379"
+    volumes:
+      - agentmate_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "agentmate_dev", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: agentmate
+      RABBITMQ_DEFAULT_PASS: agentmate_dev
+      RABBITMQ_DEFAULT_VHOST: agentmate
+    ports:
+      - "127.0.0.1:5674:5672"    # AMQP（后端连接）
+      - "127.0.0.1:15674:15672"  # 管理控制台（agentmate / agentmate_dev）
+    volumes:
+      - agentmate_rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+
+  minio:
+    # 官方 minio/minio 镜像在国内的镜像站被拒（ghcr、quay 也不通），改用
+    # Bitnami 归档的社区版构建，并覆盖入口为原版 minio 二进制，行为与官方
+    # 镜像一致。该镜像在 Docker Hub 已不可拉取（repository does not exist，
+    # 按摘要拉取也会失败）；新机器跑不起来时需从有这台镜像的机器按镜像 ID
+    # 导出（docker save <ID> -o minio-image.tar）再 docker load + tag 导入，
+    # 步骤见 README-production.md 第零节 0.3。生产/全新服务器用的是
+    # deploy/middleware.compose.yml（本地标签 agentmate/minio:local）。
+    image: bitnamilegacy/minio@sha256:451fe6858cb770cc9d0e77ba811ce287420f781c7c1b806a386f6896471a349c
+    restart: unless-stopped
+    entrypoint: ["minio"]
+    command: server /bitnami/minio/data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: agentmate
+      MINIO_ROOT_PASSWORD: agentmatedev
+      MC_CONFIG_DIR: /tmp/mc        # 镜像里 HOME 不可写，mc 的配置指到可写目录
+    ports:
+      - "127.0.0.1:9100:9000"    # S3 API
+      - "127.0.0.1:9101:9001"    # 控制台
+    volumes:
+      - agentmate_minio_data:/bitnami/minio/data
+    healthcheck:
+      test: ["CMD-SHELL", "mc alias set hc http://127.0.0.1:9000 $$MINIO_ROOT_USER $$MINIO_ROOT_PASSWORD >/dev/null 2>&1 && mc ready hc"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── MinIO 桶初始化（一次性）：私有桶 agentmate ──
+  # 官方 minio/mc 镜像同样拉不到，复用上面的镜像里自带的 mc。
+  minio-init:
+    image: bitnamilegacy/minio@sha256:451fe6858cb770cc9d0e77ba811ce287420f781c7c1b806a386f6896471a349c
+    depends_on:
+      minio:
+        condition: service_healthy
+    environment:
+      MC_CONFIG_DIR: /tmp/mc
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 agentmate agentmatedev &&
+      mc mb --ignore-existing local/agentmate &&
+      mc anonymous set private local/agentmate &&
+      exit 0
+      "
+    stop_grace_period: 1s
+
+volumes:
+  agentmate_postgres_data:
+  agentmate_redis_data:
+  agentmate_rabbitmq_data:
+  agentmate_minio_data:

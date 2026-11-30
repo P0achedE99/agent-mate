@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 加密令牌文件的密钥在 Keystore 里不随备份迁移，恢复后解不开——整体排除 -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="agentmate_secure_prefs.xml" />
+    <!-- 小组件缓存里有待办标题等账号内容：明文本地缓存，不随备份迁移 -->
+    <exclude domain="sharedpref" path="widget_cache.xml" />
+    <!-- 离线缓存库是账号对话内容：不上云备份，也不随设备迁移（换账号场景由登出清库兜底） -->
+    <exclude domain="database" path="agentmate_cache.db" />
+    <exclude domain="database" path="agentmate_cache.db-wal" />
+    <exclude domain="database" path="agentmate_cache.db-shm" />
+    <!-- 本地保存的对话媒体（图片/视频）是账号内容：与缓存库同一口径，不随备份迁移 -->
+    <exclude domain="file" path="media/" />
+</full-backup-content>

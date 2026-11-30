@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 「问智能体」小组件元数据：2×1 到 4×2、横纵可调，默认 2×2。
+     min*/minResize* 按 70×n−30 换算（下界，桌面向上取整）；maxResize* 留出宽格
+     桌面的格数上界且不越过设计档（高度 240dp 在 70dp 格封顶 3-4 行、在 MuMu 宽格
+     封顶 2 行，避免把默认形态拉成 4 行的空壳）；矮条布局需要 56dp 高，故
+     minResizeHeight 不按 40dp 一格地板给。推荐问题缓存变化时主动重绘，
+     不配系统周期更新（updatePeriodMillis=0） -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="56dp"
+    android:maxResizeWidth="380dp"
+    android:maxResizeHeight="240dp"
+    android:updatePeriodMillis="0"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:initialLayout="@layout/widget_ask_agent"
+    android:previewLayout="@layout/widget_ask_agent_preview"
+    android:description="@string/widget_ask_agent_description"
+    tools:targetApi="s" />

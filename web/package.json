@@ -1,0 +1,20 @@
+{
+  "name": "agentmate-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AgentMate 用户端 Web 应用工作区",
+  "packageManager": "pnpm@10.34.5",
+  "scripts": {
+    "dev": "pnpm -C client dev",
+    "build": "pnpm -C client build",
+    "test": "pnpm -C client test",
+    "lint": "pnpm -C client lint",
+    "typecheck": "pnpm -C client typecheck",
+    "format": "pnpm -C client format",
+    "gen:api": "pnpm -C client gen:api",
+    "tokens:build": "pnpm -C packages/design-tokens build"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

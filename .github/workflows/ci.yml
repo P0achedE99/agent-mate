@@ -1,0 +1,98 @@
+# AgentMate 持续集成：后端 / 网页 / 安卓三端门禁，三个作业互相独立、并行执行。
+#
+# 各作业钉住的版本：
+#   server ：Go 版本随 server/go.mod（go 1.27，无 toolchain 行，setup-go 直接读取）。
+#   web    ：pnpm 版本由 web/package.json 的 packageManager（pnpm@10.34.5）钉住；
+#            Node 用 22（满足 engines >=22，与本机开发用的 24 同为 LTS 线）；
+#            依赖一律按 web/pnpm-lock.yaml 冻结安装（workspace 根锁文件，只有 integrity、
+#            无镜像 tarball 地址，因此在 CI 上切官方源是安全的）。
+#   android：JDK 21（temurin）跑构建——AGP 8.13.2 官方要求 JDK 17 起步，Gradle 8.13 自 8.5
+#            起支持 Java 21 运行时，Kotlin 2.2.21 兼容 JDK 21；项目字节码目标仍是 Java 17
+#            （mobile/android/app/build.gradle.kts 的 source/targetCompatibility）。
+#            compileSdk 36 所需 SDK 包与许可由 setup-android 处理；Gradle wrapper 8.13 的
+#            distributionUrl 指向腾讯镜像，GitHub runner 可公网直连，下载由 setup-gradle 缓存。
+
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+# 同一分支/PR 的旧运行直接取消，省 runner 时长
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  server:
+    name: 后端（Go 构建 / vet / gofmt / 单测）
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: server/go.mod
+      - name: 构建
+        run: go build ./...
+      - name: 静态检查
+        run: go vet ./...
+      # 本地门禁是人工看 `gofmt -l .` 的输出；CI 必须对输出做判定，故包一层 test -z
+      - name: 格式检查
+        run: test -z "$(gofmt -l .)"
+      - name: 单元测试
+        run: go test ./... -count=1
+
+  web:
+    name: 网页（冻结安装 / typecheck / lint / 单测）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          # pnpm 版本读 workspace 根 package.json 的 packageManager 字段
+          package_json_file: web/package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      # runner 在海外，显式走 npm 官方源，绕开本地 .npmrc 的国内镜像；
+      # 锁文件只记 integrity，切源不影响可复现性
+      - name: 安装依赖（冻结锁文件）
+        run: pnpm install --frozen-lockfile --registry https://registry.npmjs.org/
+        working-directory: web
+      - name: 类型检查
+        run: pnpm typecheck
+        working-directory: web/client
+      - name: Lint
+        run: pnpm lint
+        working-directory: web/client
+      - name: 单元测试
+        # package.json 里 test 即 vitest run，非 watch 模式
+        run: pnpm test
+        working-directory: web/client
+
+  android:
+    name: 安卓（单元测试 / Lint）
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: mobile/android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - name: 单元测试与 Lint
+        run: ./gradlew :app:testDebugUnitTest :app:lintDebug --no-daemon --console=plain

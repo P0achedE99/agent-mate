@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 切片 E（登录/设置/账号/渠道）新增文案；与 values/strings.xml 分文件维护，避免与并行任务冲突 -->
+<resources>
+    <!-- 设备页：两个时间各自带标签（问题清单 #26） -->
+    <string name="devices_login_time">登录时间：%1$s</string>
+    <string name="devices_last_active">最近活跃：%1$s</string>
+
+    <!-- 渠道表单加载失败时的返回按钮（问题清单 #19：此前「重试」实际是返回） -->
+    <string name="settings_action_back">返回</string>
+
+    <!-- 改密页：旧口令字段统一叫「当前密码」（接口字段已是 current_password）；
+         强制改密模式按钮文案与网站一致 -->
+    <string name="change_password_current">当前密码</string>
+    <string name="change_password_initial_hint">管理员提供的初始密码</string>
+    <string name="change_password_save_and_start">保存并开始使用</string>
+
+    <!-- 个性化：配色方式 / 界面大小 / 聊天背景图（全部只存本地） -->
+    <string name="settings_personalization">个性化</string>
+    <string name="personalization_color_mode">配色方式</string>
+    <string name="personalization_color_mode_wallpaper">跟随壁纸</string>
+    <string name="personalization_color_mode_wallpaper_desc">跟随系统壁纸动态取色（Android 12+）</string>
+    <string name="personalization_color_mode_brand">品牌默认</string>
+    <string name="personalization_color_mode_brand_desc">使用 AgentMate 品牌配色</string>
+    <string name="personalization_color_mode_custom">自定义</string>
+    <string name="personalization_color_mode_custom_desc">分别指定主色与副色</string>
+    <string name="personalization_primary_color">主色</string>
+    <string name="personalization_secondary_color">副色</string>
+    <string name="personalization_ui_size">界面大小</string>
+    <string name="personalization_ui_size_small">小</string>
+    <string name="personalization_ui_size_medium">中</string>
+    <string name="personalization_ui_size_large">大</string>
+    <string name="personalization_chat_background">聊天背景图</string>
+    <string name="personalization_chat_background_desc">只作用于对话页消息区；可调亮度、模糊度与暗化遮罩</string>
+    <string name="personalization_chat_background_pick">选择图片</string>
+    <string name="personalization_chat_background_reset">恢复默认</string>
+    <string name="personalization_chat_background_importing">导入中…</string>
+    <string name="personalization_chat_background_import_failed">背景图导入失败，请换一张重试</string>
+    <string name="personalization_brightness">亮度</string>
+    <string name="personalization_blur">模糊度</string>
+    <string name="personalization_dim">暗化遮罩</string>
+    <string name="personalization_percent_value">%1$d%%</string>
+    <string name="personalization_dp_value">%1$d dp</string>
+    <string name="personalization_brightness_value">%1$d</string>
+    <string name="personalization_preview_user">示例消息</string>
+    <string name="personalization_preview_assistant">这是一条示例回复，用来预览背景图与遮罩下文字的可见性。</string>
+    <string name="personalization_color_picker_title">选择颜色</string>
+    <string name="personalization_color_presets">预设色</string>
+    <string name="personalization_color_hex">十六进制色值</string>
+    <string name="personalization_color_hex_invalid">色值格式不正确</string>
+    <string name="personalization_color_saturation">饱和度</string>
+    <string name="personalization_color_lightness">明度</string>
+    <string name="chat_background_description">聊天背景图</string>
+    <string name="cd_color_swatch">颜色样本</string>
+
+    <!-- 对话偏好（用户级，存服务端）：回复语气 + 调试模式，底部一次保存整体提交 -->
+    <string name="settings_entry_chat_prefs">对话偏好</string>
+    <string name="chat_prefs_title">对话偏好</string>
+    <string name="chat_prefs_subtitle">这些设置对你全部对话生效。</string>
+    <string name="chat_prefs_tone_title">回复语气</string>
+    <string name="chat_prefs_tone_subtitle">AI 回复的整体语气，可按消息里的状态自动调整。</string>
+    <string name="chat_prefs_tone_auto">自适应</string>
+    <string name="chat_prefs_tone_auto_desc">按我消息里的状态自动调整语气</string>
+    <string name="chat_prefs_tone_warm">温暖亲切</string>
+    <string name="chat_prefs_tone_warm_desc">像朋友一样轻松、有温度地交流</string>
+    <string name="chat_prefs_tone_professional">专业严谨</string>
+    <string name="chat_prefs_tone_professional_desc">条理清晰，用词准确、克制</string>
+    <string name="chat_prefs_tone_concise">简洁直接</string>
+    <string name="chat_prefs_tone_concise_desc">直奔重点，少铺垫、不绕弯</string>
+    <string name="chat_prefs_tone_playful">轻松幽默</string>
+    <string name="chat_prefs_tone_playful_desc">轻快诙谐，偶尔开点小玩笑</string>
+    <string name="chat_prefs_tone_gentle">温柔耐心</string>
+    <string name="chat_prefs_tone_gentle_desc">语气温和，解释细致、循循善诱</string>
+    <string name="chat_prefs_tone_custom">自定义</string>
+    <string name="chat_prefs_tone_custom_desc">用一句话描述你想要的语气</string>
+    <string name="chat_prefs_tone_custom_label">语气描述</string>
+    <string name="chat_prefs_tone_custom_placeholder">例如：像一位耐心的登山向导，鼓励但不过度热情</string>
+    <string name="chat_prefs_tone_custom_required">选择自定义语气时，请填写语气描述</string>
+    <string name="chat_prefs_char_counter">%1$d/100</string>
+    <string name="chat_prefs_scope_hint">对所有对话生效（包括主对话）；某个自建智能体里单独设置过语气的，以智能体为准。</string>
+    <string name="chat_prefs_saved">对话偏好已保存</string>
+    <!-- 调试模式（对话偏好第二张卡片）：打开后生成过程落库为运行轨迹，说明文案与网站端一致 -->
+    <string name="chat_prefs_debug_title">调试模式</string>
+    <string name="chat_prefs_debug_hint">打开后，每条回复会单独记录一份运行轨迹：发给模型的提示词由哪些部分组成、用到了哪些记忆与知识、每一轮模型调用的耗时与工具入参出参。可在消息下方的「运行轨迹」里查看，仅自己可见。关闭后不再记录，已记录的轨迹也查不到。</string>
+</resources>

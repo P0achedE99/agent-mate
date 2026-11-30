@@ -1,0 +1,61 @@
+# ============================================================
+# AgentMate（智能体助手）接口服务 systemd 单元
+#
+# 部署:
+#   cp deploy/systemd/agentmate.service /etc/systemd/system/
+#   systemctl daemon-reload && systemctl enable --now agentmate
+#
+# 前置:
+#   - 系统用户 agentmate 已创建（useradd -r -s /usr/sbin/nologin agentmate）
+#   - /opt/agentmate/server/agentmate-server 已就位（CGO_ENABLED=0 go build）
+#   - /etc/agentmate/agentmate.env 已就位（模板 deploy/agentmate.env.example，
+#     权限 600；不含真实密钥时可先用 config/config.yaml 兜底）
+#   - 服务器上已有的四个中间件容器可连通（见 README-production.md）
+#
+# 运维:
+#   journalctl -u agentmate -f         # 看 --migrate 迁移与启动日志
+#   systemctl restart agentmate        # 重启（迁移幂等，重跑无副作用）
+# ============================================================
+
+[Unit]
+Description=AgentMate Go backend (agentmate-server, :18090)
+Documentation=https://ai.agent-mate.top
+# 中间件由 docker.service 承载：docker 起来后应用再起，避免启动竞态下
+# 首轮连接失败（应用自身也有重试，此为顺序性保险）。
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+User=agentmate
+Group=agentmate
+# 工作目录就是 /opt/agentmate/server：进程从这里读 config/config.yaml 兜底
+WorkingDirectory=/opt/agentmate/server
+# 配置注入照 Nucleus 的惯例：环境变量优先，逐字段覆盖文件值。
+# 文件必须已存在（systemd 找不到会拒绝启动）；属主 root、权限 600，
+# 由 systemd 以 root 读取后注入进程环境，运行账号读不到它
+EnvironmentFile=/etc/agentmate/agentmate.env
+# --migrate：启动前执行数据库迁移 up（golang-migrate 幂等，无变更即通过）
+ExecStart=/opt/agentmate/server/agentmate-server --migrate
+Restart=on-failure
+# 文件句柄：每个 SSE 长连接占一个，给足余量
+LimitNOFILE=65535
+# 优雅退出最长 ~40s（流式收尾 30s + HTTP shutdown 10s），停机超时给余量；
+# 超时后 systemd 发 SIGKILL，长连接被强断
+TimeoutStopSec=60
+
+# ── 沙箱硬化（均不影响功能：进程只读配置、写日志与网络）──
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

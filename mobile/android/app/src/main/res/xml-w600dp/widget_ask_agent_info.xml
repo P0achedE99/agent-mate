@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 宽屏（≥600dp，如平板与宽格桌面）的「问智能体」元数据：单格可达 135–160dp，
+     放宽 maxResize 上界避免被桌面按 floor 锁成 1 列或 1 行 -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="56dp"
+    android:maxResizeWidth="560dp"
+    android:maxResizeHeight="320dp"
+    android:updatePeriodMillis="0"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:initialLayout="@layout/widget_ask_agent"
+    android:previewLayout="@layout/widget_ask_agent_preview"
+    android:description="@string/widget_ask_agent_description"
+    tools:targetApi="s" />

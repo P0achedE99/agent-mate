@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 暗色下的应用基础主题：窗口底色与暗色应用底色一致（BrandPalette.dark.surface，
+         值同 colors.xml 的 splash_background #0B0D12），状态栏图标转浅色，
+         保证系统启动页 → Compose 界面全程深色、不闪白。 -->
+    <style name="Theme.AgentMate" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0B0D12</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

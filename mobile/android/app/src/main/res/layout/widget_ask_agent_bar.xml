@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 「问智能体」小组件（2×1 矮条）：左品牌圆点 + 标签，右主按钮「提问」；整行可点 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_ask_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="14dp"
+    android:paddingEnd="10dp"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp"
+    android:background="@drawable/widget_card_bg">
+
+    <ImageView
+        android:id="@+id/widget_ask_dot"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:src="@drawable/widget_dot_primary"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:id="@+id/widget_ask_label"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:fontFamily="sans-serif-medium"
+        android:text="@string/widget_ask_agent_label"
+        android:textColor="@color/widget_on_surface"
+        android:textSize="14sp"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/widget_ask_button"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:minWidth="68dp"
+        android:background="@drawable/widget_button_bg"
+        android:gravity="center"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="@string/widget_ask_agent_button"
+        android:textColor="@color/widget_on_primary"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:maxLines="1" />
+</LinearLayout>

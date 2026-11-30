@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 内容安全策略：图源文本来自模型输出，是不可信内容。脚本只允许本地文件来源
+     （file: scheme-source，不带路径；禁内联、禁网络来源）。不能写带路径的来源
+     （如 file:///android_asset/mermaid/）：Chromium 不接受带路径的 file: 来源，
+     实测（MuMu Android 15 / WebView 110.0.5481）console 报 "contains an invalid
+     source" 并把整个来源忽略，两个脚本全部拒载、渲染空白。剩余风险可接受：
+     file: 只放行本地文件，而 WebView 侧 allowFileAccess=false 已让渲染进程读不到
+     assets 之外的任何本地文件，blockNetworkLoads/blockNetworkImage=true 禁网，
+     shouldOverrideUrlLoading 全量拦截跳转——脚本实际仍只能来自本应用 assets。
+     样式只允许内联；图片只允许 data:；禁止一切网络连接、插件、表单提交、框架与
+     基址改写。不加 sandbox 指令：CSP 规范规定 sandbox 只随 HTTP 响应头下发才
+     生效，<meta> 里的 sandbox 会被浏览器忽略，加了等于没加（file: 页面也无法
+     自定义响应头）。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src file:; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<!-- 离线渲染：mermaid.min.js 与本页面都在 APK assets 内，页面不发起任何网络请求。
+     内置 mermaid 9.4.3 暂不升级（升级要核对约 3 MB 脚本，风险与工作量都大）：它的
+     securityLevel 'strict' 只是用内置 DOMPurify 2.4.3 默认配置净化文本，HTML 标签、
+     外链与图内 %%{init}%% 指令挡不住——宿主侧在渲染前剥指令、渲染后按白名单重建
+     SVG，本页面是纵深防御的中间一层。 -->
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    /* 背景透明，让 Compose 侧的 Surface 底色透出来，随深浅色主题变化 */
+    background: transparent;
+    overflow-x: hidden;
+  }
+  #diagram svg {
+    /* 超宽的图缩到容器宽度内，保持纵横比；布局高度由宿主按回报值设置 */
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+</style>
+<script src="mermaid.min.js"></script>
+<script src="mermaid-init.js"></script>
+</head>
+<body>
+<div id="diagram"></div>
+</body>
+</html>

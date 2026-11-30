@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 长按应用图标的静态快捷方式：主对话 / 口述速记 / 待办。
+     intent 统一走 APP_ENTRY action + id extra，由 MainActivity 换算成导航落点，
+     未知 id 兜底为普通启动。静态快捷方式需 API 25+，工程 minSdk 26 已覆盖。
+     图标复用应用图标资源，不新增位图。 -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="main_chat"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_main_chat_short"
+        android:shortcutLongLabel="@string/shortcut_main_chat_long">
+        <intent
+            android:action="com.poachedegg.agentmate.action.APP_ENTRY"
+            android:targetPackage="com.poachedegg.agentmate"
+            android:targetClass="com.poachedegg.agentmate.MainActivity">
+            <extra
+                android:name="com.poachedegg.agentmate.extra.APP_ENTRY_ID"
+                android:value="main_chat" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="voice_note"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_voice_note_short"
+        android:shortcutLongLabel="@string/shortcut_voice_note_long">
+        <intent
+            android:action="com.poachedegg.agentmate.action.APP_ENTRY"
+            android:targetPackage="com.poachedegg.agentmate"
+            android:targetClass="com.poachedegg.agentmate.MainActivity">
+            <extra
+                android:name="com.poachedegg.agentmate.extra.APP_ENTRY_ID"
+                android:value="voice_note" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="todo"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_todo_short"
+        android:shortcutLongLabel="@string/shortcut_todo_long">
+        <intent
+            android:action="com.poachedegg.agentmate.action.APP_ENTRY"
+            android:targetPackage="com.poachedegg.agentmate"
+            android:targetClass="com.poachedegg.agentmate.MainActivity">
+            <extra
+                android:name="com.poachedegg.agentmate.extra.APP_ENTRY_ID"
+                android:value="todo" />
+        </intent>
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- English strings for the agents slice (list/detail/editor), paired with values/strings_agents.xml -->
+<resources>
+    <string name="agents_editor_error_back">Back</string>
+
+    <!-- Familiarity (agent detail card and list badge), same wording as web agents.familiarity -->
+    <string name="agents_familiarity_title">Familiarity</string>
+    <string name="agents_familiarity_score_aria">Familiarity %1$d / 100, %2$s</string>
+    <string name="agents_familiarity_level_stranger">Just met</string>
+    <string name="agents_familiarity_level_acquainted">Acquainted</string>
+    <string name="agents_familiarity_level_familiar_with">Getting familiar</string>
+    <string name="agents_familiarity_level_close">Close</string>
+    <string name="agents_familiarity_level_kindred">Kindred</string>
+    <string name="agents_familiarity_summary_none">We have not chatted yet — the more we talk, the better I will know you.</string>
+    <string name="agents_familiarity_summary_chat">We have had %1$d conversations and %2$d messages</string>
+    <string name="agents_familiarity_summary_memory">I remember %1$d things about you</string>
+    <string name="agents_familiarity_summary_profile">and put together a profile of you</string>
+    <!-- Separator between summary parts: quotes keep the trailing space intact -->
+    <string name="agents_familiarity_summary_join">", "</string>
+    <string name="agents_familiarity_metric_chat">Chats</string>
+    <string name="agents_familiarity_chat_value">%1$d conversations · %2$d messages</string>
+    <string name="agents_familiarity_metric_memory">Memories</string>
+    <string name="agents_familiarity_memory_own_value">%1$d private memories</string>
+    <string name="agents_familiarity_memory_shared_value">%1$d shared memories</string>
+    <string name="agents_familiarity_metric_profile">User profile</string>
+    <string name="agents_familiarity_profile_ready">Ready</string>
+    <string name="agents_familiarity_profile_missing">Not yet</string>
+    <string name="agents_familiarity_tips_title">Help it know you better</string>
+    <string name="agents_familiarity_tip_enable_memory">Turn on memory and I will gradually remember your preferences</string>
+    <string name="agents_familiarity_tip_chat_more">Chat with me more and I will understand you better</string>
+    <string name="agents_familiarity_tip_build_profile">Fill in your user profile so I can know you better</string>
+    <string name="agents_familiarity_load_failed">Failed to load familiarity</string>
+</resources>

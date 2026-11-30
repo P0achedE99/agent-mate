@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 应用基础主题：纯 Compose 项目用平台 NoActionBar 主题即可。
+         这里定义亮色默认值，暗色覆盖在 values-night（窗口底色写死亮色会造成
+         深色模式下冷启动先闪白、状态栏时间白字白底）。 -->
+    <style name="Theme.AgentMate" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/brand_surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- 启动页主题：SplashScreen API，深色品牌底 + 新的星环启动图标 -->
+    <style name="Theme.AgentMate.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.AgentMate</item>
+    </style>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ 桌面小组件动态色（亮色）：映射到系统 Monet 调色板，低版本自动回落到品牌色。
+     AOSP Monet 命名中数字越小越浅（_0 为纯白、_10 为 99% 亮面、_100 为 90% 浅容器、
+     _900 为深色文字），暗色覆盖在 values-night-v31/colors.xml -->
+<resources>
+    <color name="widget_surface">@android:color/system_neutral1_10</color>
+    <color name="widget_chip">@android:color/system_neutral2_100</color>
+    <color name="widget_on_surface">@android:color/system_neutral1_900</color>
+    <color name="widget_on_surface_secondary">@android:color/system_neutral2_700</color>
+    <color name="widget_on_surface_disabled">@android:color/system_neutral2_500</color>
+    <color name="widget_primary">@android:color/system_accent1_600</color>
+    <color name="widget_on_primary">@android:color/system_neutral1_0</color>
+    <color name="widget_accent">@android:color/system_accent3_500</color>
+</resources>

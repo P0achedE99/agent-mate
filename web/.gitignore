@@ -1,0 +1,8 @@
+# 依赖与日志（client 内的 node_modules / dist 已由仓库根 .gitignore 覆盖）
+node_modules/
+*.log
+.eslintcache
+*.tsbuildinfo
+
+# 测试产物
+coverage/

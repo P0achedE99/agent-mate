@@ -1,0 +1,66 @@
+# ── AgentMate ──
+
+# 含密码的真实配置只放这一份，绝不进版本库
+server/config/config.yaml
+
+# Go 构建产物
+server/bin/
+*.exe
+*.test
+*.out
+
+# Web 用户端
+web/client/node_modules/
+web/client/dist/
+
+# Android 客户端
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/**/build/
+mobile/android/.idea/
+*.apk
+*.aab
+
+# 环境变量文件（任何 .env 及其变体，以及 deploy/agentmate.env 这类按模板填好的真实文件）
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example
+
+# 安卓签名文件（发布密钥，绝不进版本库）
+*.jks
+*.keystore
+key.properties
+mobile/android/keystore.properties
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 浏览器测试产物
+web/client/test-results/
+web/client/playwright-report/
+web/client/blob-report/
+
+# IDE 与编辑器
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志与临时文件
+*.log
+/tmp/
+
+# compose 部署的 TLS 证书（私钥不得入库）
+deploy/compose/certs/
+
+# 上线包（deploy/pack-release.sh 产物，不进版本库）
+agentmate-server-*.tar.gz
+agentmate-server-*.tar.gz.md5

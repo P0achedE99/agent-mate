@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 桌面小组件尺寸令牌：API 26–30 用固定 16dp 圆角，API 31+ 在 values-v31/dimens.xml
+     映射到系统桌面小组件圆角，布局 XML 无需分版本 -->
+<resources>
+    <dimen name="widget_card_radius">16dp</dimen>
+</resources>

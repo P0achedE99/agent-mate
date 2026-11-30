@@ -1,0 +1,192 @@
+# ============================================================
+# AgentMate 配置模板
+#
+# 用法: 复制为同目录下的 config.yaml 并填写。真实配置不进版本库。
+#   cp config.example.yaml config.yaml
+#
+# 约定:
+#   - 配置来源：环境变量优先，本文件（config/config.yaml，相对当前工作目录）兜底，
+#     逐字段合并；文件不存在时，环境变量补全全部必填项即可启动。
+#   - 环境变量命名 AGENTMATE_<节名>_<字段名>（大写蛇形）；列表与映射加 _JSON 后缀，
+#     值为 JSON（与下方 yaml 字段同名同构）；时间段写 Go 时长字符串（如 30s、2h），
+#     布尔写 true/false，数字写普通数字。
+#   - 密钥只放两处不进版本库的地方：本机的 config/config.yaml，或服务器上的
+#     环境变量文件（systemd EnvironmentFile，模板见 deploy/agentmate.env.example）。
+#   - 任何密钥不得写进代码、日志、文档或其他任何文件。
+#   - 开发默认值与 deploy/devdeps.compose.yml 的中间件一一对应。
+#   - deployment.production=true 时启动会做额外校验（对环境变量来的值同样生效）：
+#       security.encrypt_key 为 32 字节 base64 且不是模板占位值；
+#       database.sslmode 不能是 disable（allow/prefer/require 等都放行：
+#       自带部署的数据库与应用同在受信内网、Postgres 没有 TLS，取值是
+#       prefer；跨主机部署应自行把数据库放到 TLS 之后并选 require 及以上）；
+#       server.base_url 是 https；server.trusted_proxies 非空且不含 /0
+#       全网段（信任全网段等于允许伪造 X-Forwarded-For 绕过按 IP 的限流）。
+#   - 任何模式下：jwt.secret_key 至少 32 字节（HS256 短密钥可被离线暴力
+#       穷举，不足直接拒绝启动）。
+#   - 任何模式下：cors.allowed_origins 含 * 时不能开启 cors.allow_credentials
+#       （通配来源 + 凭据等于向任意站点放行带凭据跨域），带病配置直接拒绝启动。
+#
+# 配置项与环境变量名对照表（与 internal/config 结构体一一对应；守卫测试
+# internal/config 的 TestTemplateEnvTableComplete 保证不漏项）:
+#
+#   | 配置项                                   | 环境变量                                   |
+#   |------------------------------------------|--------------------------------------------|
+#   | server.host                              | AGENTMATE_SERVER_HOST                      |
+#   | server.port                              | AGENTMATE_SERVER_PORT                      |
+#   | server.base_url                          | AGENTMATE_SERVER_BASE_URL                  |
+#   | server.trusted_proxies                   | AGENTMATE_SERVER_TRUSTED_PROXIES_JSON      |
+#   | deployment.production                    | AGENTMATE_DEPLOYMENT_PRODUCTION            |
+#   | jwt.secret_key                           | AGENTMATE_JWT_SECRET_KEY                   |
+#   | jwt.access_token_ttl                     | AGENTMATE_JWT_ACCESS_TOKEN_TTL             |
+#   | jwt.refresh_token_ttl                    | AGENTMATE_JWT_REFRESH_TOKEN_TTL            |
+#   | security.encrypt_key                     | AGENTMATE_SECURITY_ENCRYPT_KEY             |
+#   | security.global_rate_capacity            | AGENTMATE_SECURITY_GLOBAL_RATE_CAPACITY    |
+#   | security.global_rate_per_second          | AGENTMATE_SECURITY_GLOBAL_RATE_PER_SECOND  |
+#   | cors.allowed_origins                     | AGENTMATE_CORS_ALLOWED_ORIGINS_JSON        |
+#   | cors.allow_credentials                   | AGENTMATE_CORS_ALLOW_CREDENTIALS           |
+#   | database.host                            | AGENTMATE_DATABASE_HOST                    |
+#   | database.port                            | AGENTMATE_DATABASE_PORT                    |
+#   | database.user                            | AGENTMATE_DATABASE_USER                    |
+#   | database.password                        | AGENTMATE_DATABASE_PASSWORD                |
+#   | database.name                            | AGENTMATE_DATABASE_NAME                    |
+#   | database.sslmode                         | AGENTMATE_DATABASE_SSLMODE                 |
+#   | database.max_open_conns                  | AGENTMATE_DATABASE_MAX_OPEN_CONNS          |
+#   | database.max_idle_conns                  | AGENTMATE_DATABASE_MAX_IDLE_CONNS          |
+#   | database.conn_max_lifetime               | AGENTMATE_DATABASE_CONN_MAX_LIFETIME       |
+#   | redis.host                               | AGENTMATE_REDIS_HOST                       |
+#   | redis.port                               | AGENTMATE_REDIS_PORT                       |
+#   | redis.password                           | AGENTMATE_REDIS_PASSWORD                   |
+#   | redis.db                                 | AGENTMATE_REDIS_DB                         |
+#   | redis.key_prefix                         | AGENTMATE_REDIS_KEY_PREFIX                 |
+#   | redis.pool_size                          | AGENTMATE_REDIS_POOL_SIZE                  |
+#   | rabbitmq.host                            | AGENTMATE_RABBITMQ_HOST                    |
+#   | rabbitmq.port                            | AGENTMATE_RABBITMQ_PORT                    |
+#   | rabbitmq.user                            | AGENTMATE_RABBITMQ_USER                    |
+#   | rabbitmq.password                        | AGENTMATE_RABBITMQ_PASSWORD                |
+#   | rabbitmq.vhost                           | AGENTMATE_RABBITMQ_VHOST                   |
+#   | oss.endpoint                             | AGENTMATE_OSS_ENDPOINT                     |
+#   | oss.access_key                           | AGENTMATE_OSS_ACCESS_KEY                   |
+#   | oss.secret_key                           | AGENTMATE_OSS_SECRET_KEY                   |
+#   | oss.bucket                               | AGENTMATE_OSS_BUCKET                       |
+#   | oss.external_endpoint                    | AGENTMATE_OSS_EXTERNAL_ENDPOINT            |
+#   | oss.use_ssl                              | AGENTMATE_OSS_USE_SSL                      |
+#   | worker.queue_concurrency                 | AGENTMATE_WORKER_QUEUE_CONCURRENCY_JSON    |
+#   | agent.max_tool_rounds                    | AGENTMATE_AGENT_MAX_TOOL_ROUNDS            |
+#   | agent.subagent_concurrency               | AGENTMATE_AGENT_SUBAGENT_CONCURRENCY       |
+#   | agent.subagent_max_rounds                | AGENTMATE_AGENT_SUBAGENT_MAX_ROUNDS        |
+#   | log.level                                | AGENTMATE_LOG_LEVEL                        |
+#   | log.format                               | AGENTMATE_LOG_FORMAT                       |
+#   | bootstrap.admin_email                    | AGENTMATE_BOOTSTRAP_ADMIN_EMAIL            |
+#   | bootstrap.admin_password                 | AGENTMATE_BOOTSTRAP_ADMIN_PASSWORD         |
+#   | bootstrap.default_providers              | AGENTMATE_BOOTSTRAP_DEFAULT_PROVIDERS_JSON |
+# ============================================================
+
+server:
+  # 监听地址与端口；生产只监听 127.0.0.1
+  host: "127.0.0.1"
+  port: 18090
+  # 对外地址（生签链接、回调等用）
+  base_url: "http://127.0.0.1:18090"
+  # 可信代理网段：只有这些来源的 X-Forwarded-For 会被采信。
+  # 生产填 nginx 所在网段，例如 ["127.0.0.1/32"]；不能填 /0 全网段
+  # （生产校验会拒绝：等于信任任何来源，X-Forwarded-For 可伪造）
+  trusted_proxies: []
+
+deployment:
+  # 生产模式开关
+  production: false
+
+jwt:
+  # 签名密钥：任何模式都要求至少 32 字节（HS256 短密钥可被离线穷举），
+  # 强随机；此处是占位值，必须替换
+  secret_key: "CHANGE_ME_jwt_secret_key_at_least_32_chars"
+  access_token_ttl: "2h"        # 访问令牌有效期 2 小时
+  refresh_token_ttl: "720h"     # 刷新令牌有效期 30 天，每次刷新轮换
+
+security:
+  # 加密入库密钥用的 AES-256 主密钥：32 字节的 base64。
+  # 生成: openssl rand -base64 32。此处是占位值，必须替换。
+  encrypt_key: "CHANGE_ME_base64_encoded_32_byte_encrypt_master_key"
+  # 网关全局限流的令牌桶参数（按 IP）：capacity 是桶容量（突发上限），
+  # per_second 是每秒回填的令牌数。0（或删掉字段）表示用内置默认值 240/8；
+  # 共用出口 IP（公司网络、移动网络 NAT）误伤时调大容量或回填速率。
+  global_rate_capacity: 240
+  global_rate_per_second: 8
+
+cors:
+  # 允许跨域的来源；开发填 Vite dev server。生产网页与接口同源部署
+  # （同一域名），不需要跨域，留空列表即可；仅当两端不同源时才填站点域名
+  # 127.0.0.1 与 localhost 都要列：Vite 代理 changeOrigin 改写了 Host，后端
+  # 看到的 Host 与浏览器 Origin 不同源，少列一个就会在登录时被拒（11115）
+  allowed_origins:
+    - "http://127.0.0.1:5173"
+    - "http://localhost:5173"
+  allow_credentials: true
+
+database:
+  host: "127.0.0.1"
+  port: 5433
+  user: "agentmate"
+  password: "agentmate_dev"
+  name: "agentmate"
+  sslmode: "disable"          # 生产不能是 disable（自带部署在同机内网无 TLS 用 prefer；跨主机走 TLS 选 require 及以上）
+  max_open_conns: 20
+  max_idle_conns: 5
+  conn_max_lifetime: "30m"
+
+redis:
+  host: "127.0.0.1"
+  port: 6380
+  password: "agentmate_dev"
+  db: 3
+  key_prefix: "am:"
+  pool_size: 20
+
+rabbitmq:
+  host: "127.0.0.1"
+  port: 5674
+  user: "agentmate"
+  password: "agentmate_dev"
+  vhost: "agentmate"
+
+oss:
+  endpoint: "127.0.0.1:9100"
+  access_key: "agentmate"
+  secret_key: "agentmatedev"
+  bucket: "agentmate"
+  # 对外地址：预签名 URL 用它签发，签名覆盖主机名与路径。两种用法二选一：
+  #   1) 独立对象存储域名（生产现方案）：填对象存储独立反代域名的 https
+  #      地址（如 https://oss.agent-mate.top，nginx 把该域反代到 MinIO），
+  #      预签名 URL 形如 https://<域名>/<桶>/<对象键>?X-Amz-...；
+  #   2) 同域名路径代理：填网站自身的 https 地址，配合 nginx 的
+  #      location /<桶>/ → MinIO 代理（预签名 URL 形如
+  #      https://<网站域名>/<桶>/<对象键>?X-Amz-...）。
+  # 开发环境直接填 MinIO 本机地址即可。绝不能填浏览器访问不到的内网地址。
+  external_endpoint: "http://127.0.0.1:9100"
+  use_ssl: false
+
+worker:
+  # 各队列的消费并发数，业务切片进来时补充
+  # 子 agent 任务队列可单独配并发（键是队列名，值是并发数），例如：
+  #   queue_concurrency: { agentmate.agenttask: 2 }
+  # （环境变量 AGENTMATE_WORKER_QUEUE_CONCURRENCY_JSON 传一段 JSON，见对照表）
+  queue_concurrency: {}
+
+agent:
+  max_tool_rounds: 20         # 单次对话工具循环轮数上限
+  subagent_concurrency: 2     # 每用户子 agent 并发数
+  subagent_max_rounds: 20     # 子 agent 单任务轮数上限
+
+log:
+  level: "debug"              # trace/debug/info/warn/error
+  format: "text"              # json/text；生产建议 json
+
+bootstrap:
+  admin_email: "admin@example.com"
+  # 初始管理员密码占位，首次启动建管理员前必须替换
+  admin_password: "CHANGE_ME_admin_password"
+  # 首次启动时给管理员账号写入的预置渠道（归属管理员本人，非全局；
+  # 所有模型调用只解析用户自己的渠道）。每项含
+  # name/type/capabilities/base_url/api_key/models，
+  # 可选项 speech_voice 是该渠道语音合成的默认音色（stella/tide，缺省不配置）
+  default_providers: []

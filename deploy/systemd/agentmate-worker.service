@@ -1,0 +1,64 @@
+# ============================================================
+# AgentMate 异步任务消费 systemd 单元（agentmate-worker）
+#
+# 部署:
+#   cp deploy/systemd/agentmate-worker.service /etc/systemd/system/
+#   systemctl daemon-reload
+#   # 两个单元可以一起 enable --now：本单元的 ExecStartPre 会等接口服务
+#   # /healthz 通过后再起消费进程，不会再抢在迁移完成前开跑
+#   systemctl enable --now agentmate agentmate-worker
+#
+# 前置:
+#   - /opt/agentmate/server/agentmate-worker 已就位
+#   - 与 agentmate.service 共用同一份 /etc/agentmate/agentmate.env
+#   - 健康检查与指标端口 18091，只监听 127.0.0.1
+#   - curl 已安装（Ubuntu 自带）：ExecStartPre 用它探测接口服务 /healthz；
+#     沙箱选项已逐条核对，不拦本机回环访问（无网络类限制、AF_INET 放行）
+#
+# 运维:
+#   journalctl -u agentmate-worker -f
+#   curl http://127.0.0.1:18091/healthz
+# ============================================================
+
+[Unit]
+Description=AgentMate worker (async tasks, health :18091)
+Wants=network-online.target
+# 仅排序：先起接口服务（它做迁移），再起消费进程；接口服务重启不连带停本服务。
+After=network-online.target agentmate.service
+
+[Service]
+Type=simple
+User=agentmate
+Group=agentmate
+# 工作目录就是 /opt/agentmate/server：进程从这里读 config/config.yaml 兜底
+WorkingDirectory=/opt/agentmate/server
+# 与 agentmate.service 同一份环境变量文件（环境变量优先，文件兜底）
+EnvironmentFile=/etc/agentmate/agentmate.env
+# 起消费进程前先等接口服务就绪：数据库迁移由接口服务带 --migrate 启动时执行，
+# 两个单元同时 enable --now 时 Worker 抢在迁移完成前开跑，会报一批一次性的
+# 「relation "worker_failures" does not exist」（无害但不干净，2026-11-30 首次
+# 上线日志里出现过）。最多等 120 秒（60 次 x 2s），超时则本次启动失败、按
+# Restart=on-failure 重试。注意 systemd 命令行里 shell 变量的 $ 必须写成 $$：
+# 单个 $ 会被 systemd 当环境变量引用吞掉，$((n+1)) 到了 shell 里就缺了 $。
+ExecStartPre=/bin/sh -c 'n=0; while [ "$$n" -lt 60 ]; do if curl -fsS -m 2 http://127.0.0.1:18090/healthz >/dev/null 2>&1; then exit 0; fi; n=$$((n+1)); sleep 2; done; echo "agentmate-worker: 等待接口服务 /healthz 通过超时（120s），可能仍在迁移"; exit 1'
+ExecStart=/opt/agentmate/server/agentmate-worker
+Restart=on-failure
+LimitNOFILE=65535
+# 优雅退出最长 ~20s（在途周期任务 10s + HTTP shutdown 10s），给余量
+TimeoutStopSec=45
+
+# ── 沙箱硬化（与 agentmate.service 同套；均不影响功能）──
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

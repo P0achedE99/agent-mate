@@ -1,0 +1,58 @@
+name: Bug 反馈
+description: 报告一个可复现的问题
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先搜索现有 issue，避免重复。
+        日志与截图务必隐去密码、密钥等敏感信息。
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题所在端
+      options:
+        - 后端（server）
+        - 网站（web）
+        - 安卓（mobile）
+        - 部署（deploy）
+        - 不确定
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 现象与期望
+      description: 实际发生了什么？你期望发生什么？
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 进入「…」
+        2. 点击「…」
+        3. 出现错误
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境信息
+      description: 操作系统、浏览器、App 版本、部署方式、Go / Node / Gradle 版本等
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志
+      description: 贴出关键日志（隐去敏感信息）
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息

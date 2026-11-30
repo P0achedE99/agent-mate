@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<!-- 内容安全策略：公式源文本来自模型输出，是不可信内容。脚本只允许本地文件来源
+     （file: scheme-source，不带路径；禁内联、禁网络来源）。不能写带路径的来源
+     （如 file:///android_asset/katex/）：Chromium 不接受带路径的 file: 来源，
+     实测（MuMu Android 15 / WebView 110.0.5481）console 报 "contains an invalid
+     source" 并把整个来源忽略，脚本全部拒载、渲染空白。剩余风险与 mermaid 页面
+     相同可接受：file: 只放行本地文件，而 WebView 侧 allowFileAccess=false 已让
+     渲染进程读不到 assets 之外的任何本地文件，blockNetworkLoads/blockNetworkImage
+     =true 禁网，shouldOverrideUrlLoading 全量拦截跳转。样式除本地样式表外允许
+     内联（宿主会注入公式的颜色与字号两个样式值）；字体必须放行本地文件来源，
+     katex.min.css 的 @font-face 要加载 assets 里的 woff/woff2；图片只允许 data:；
+     禁止一切网络连接、插件、表单提交、框架与基址改写。 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src file:; style-src file: 'unsafe-inline'; font-src file:; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<!-- 离线渲染：katex.min.js / katex.min.css / fonts 与本页面都在 APK assets 内，
+     页面不发起任何网络请求。宿主按位图缓存口径逐个公式调用 renderMath 并离屏截图。 -->
+<link rel="stylesheet" href="katex.min.css">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    /* 背景透明：截图得到的是带透明底的位图，叠加在任意主题底色上 */
+    background: transparent;
+    overflow: hidden;
+  }
+  /* 公式容器钉在视口原点：截图窗口与量测框对齐，布局不受视口宽度影响。
+     保持可见：离屏 WebView 本就不会显示到屏幕上，而 Chromium 只为参与布局的
+     内容加载字体（visibility:hidden 仍布局，display:none 不布局，后者会让
+     字体预载失效），不冒险。 */
+  #math {
+    position: fixed;
+    left: 0;
+    top: 0;
+    white-space: nowrap;
+  }
+  /* displayMode 的 .katex-display 默认 margin 1em 0，量测与截图都不要留白；
+     文本对齐改为左：视口比公式宽时居中对齐会把公式挪离原点，截图窗口按
+     原点对齐裁切，居中反而裁掉内容。左对齐让超宽公式向右溢出、起点不动 */
+  #math .katex-display { margin: 0; text-align: left; }
+  /* .katex-display > .katex 默认 display:block 会撑满父宽，量测不到紧致宽高；
+     改为 inline-block 按内容收紧，文本对齐已无意义（容器在原点、整图截取） */
+  #math .katex { display: inline-block; white-space: nowrap; text-align: left; }
+</style>
+<script src="katex.min.js"></script>
+<script src="katex-init.js"></script>
+</head>
+<body>
+<div id="math"></div>
+</body>
+</html>

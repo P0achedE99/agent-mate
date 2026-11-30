@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 离线缓存：监听网络通断（ConnectivityManager.NetworkCallback），
+         断网时读本地缓存并提示，重新联网后自动刷新 -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- 口述速记：录音需要麦克风权限，运行时在速记录音页申请 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- 长按保存到相册：Android 9 及以下写公共媒体目录需要存储权限（运行时申请）；
+         Android 10+ 走 MediaStore 免权限，所以声明封顶在 28 -->
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <!-- 系统通知（N7）：Android 13+ 需运行时申请，首次建带提醒的待办 / 打开通知中心时请求 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 提醒的本地精确闹钟：12+ 声明该权限，未授权时降级为非精确闹钟 -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- 开机重排提醒闹钟：闹钟不跨重启，开机后按本地快照重排 -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <application
+        android:name=".AgentMateApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AgentMate.Splash">
+
+        <!-- WorkManager 改为按需初始化（Application 实现 Configuration.Provider）：
+             保留 startup 提供者本身，只摘除其中的 WorkManager 初始化项 -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.work.WorkManagerInitializer"
+                android:value="androidx.startup"
+                tools:node="remove" />
+        </provider>
+
+        <!-- singleTop：系统分享 / 快捷方式 / 磁贴从别的任务以 NEW_TASK 发起启动时，
+             只要本应用任务栈顶是现有实例（单 Activity 应用下恒成立），
+             intent 就送到现有实例的 onNewIntent，不在旧任务上再叠一个 MainActivity。
+             已在 Android 15（API 35，MuMu 模拟器）实测：应用后台时连续两次分享，
+             dumpsys 始终只有一个 ActivityRecord 且内容正确带入；更低版本未逐一验证 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density">
+            <!-- 大屏（2026-11-29）：在既有基础上补 smallestScreenSize 与 density——
+                 折叠屏开合跨屏 / 进入分屏改变最小宽度、内外屏密度不同，少了这两项
+                 系统仍会重建 Activity，输入草稿与滚动位置会丢；补上后配置变化只
+                 原地下发，Compose 按新宽度档位重排布局 -->
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- 系统分享入口：只接收文本类内容（text/* 覆盖 text/plain），不接收任意类型 -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="text/*" />
+            </intent-filter>
+            <!-- 长按图标的静态快捷方式：三个入口定义在 res/xml/shortcuts.xml -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- 待办小组件行点击的中转 Activity（无界面）：集合条目的两个动作
+             （勾选完成 / 打开待办页）都走行模板 + fillIn，由它承接后立刻
+             finish。exported=false（只由本应用的 PendingIntent 触发）、
+             不进主任务栈 / 最近任务 / 不留历史，避免用户感知到它 -->
+        <activity
+            android:name=".widgets.WidgetTodoActionActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- 快捷设置磁贴「问智能体」：点一下进主对话（图标复用应用图标，不新增位图）；
+             BIND_QUICK_SETTINGS_TILE 是系统绑定磁贴的限定权限，不是应用申请的权限 -->
+        <service
+            android:name=".entrypoints.AskAgentTileService"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/tile_ask_agent"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <!-- 导出记忆的文件分享：content:// URI 给系统分享面板，不直接暴露文件路径 -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- 提醒闹钟到点：只由应用自己的 PendingIntent 触发，不对外 -->
+        <receiver
+            android:name=".notifications.ReminderAlarmReceiver"
+            android:exported="false" />
+
+        <!-- 桌面小组件（快捷提问 / 速记 / 待办）：APPWIDGET_UPDATE 由系统投递，
+             exported=false 即可（官方小组件指南的推荐写法）；行点击模板走
+             自定义 action，只由本应用自己构造的 PendingIntent 触发 -->
+        <receiver
+            android:name=".widgets.WidgetAskAgentProvider"
+            android:exported="false"
+            android:label="@string/widget_ask_agent_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_ask_agent_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.WidgetVoiceNoteProvider"
+            android:exported="false"
+            android:label="@string/widget_voice_note_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_voice_note_info" />
+        </receiver>
+
+        <receiver
+            android:name=".widgets.WidgetTodoProvider"
+            android:exported="false"
+            android:label="@string/widget_todo_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_todo_info" />
+        </receiver>
+
+        <!-- 待办小组件的列表数据源：系统（launcher 进程）绑定它取行数据。
+             BIND_REMOTEVIEWS 是系统绑定 RemoteViewsService 的限定权限，
+             不是应用申请的权限；exported 必须为 true，否则绑定被拒、列表恒空 -->
+        <service
+            android:name=".widgets.WidgetTodoListService"
+            android:exported="true"
+            android:permission="android.permission.BIND_REMOTEVIEWS" />
+
+        <!-- 开机重排提醒闹钟：系统开机广播要求 exported=true，
+             且 BOOT_COMPLETED 是受保护的系统广播，三方应用无法伪造 -->
+        <receiver
+            android:name=".notifications.BootCompletedReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

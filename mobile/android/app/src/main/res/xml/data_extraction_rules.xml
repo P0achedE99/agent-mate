@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 设备到设备迁移同样排除加密令牌文件（密钥不迁移，密文恢复后解不开） -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="agentmate_secure_prefs.xml" />
+        <!-- 小组件缓存：账号内容明文本地缓存，不迁移 -->
+        <exclude domain="sharedpref" path="widget_cache.xml" />
+        <!-- 离线缓存库（三件套：db / -wal / -shm）：对话内容不随云备份与设备迁移 -->
+        <exclude domain="database" path="agentmate_cache.db" />
+        <exclude domain="database" path="agentmate_cache.db-wal" />
+        <exclude domain="database" path="agentmate_cache.db-shm" />
+        <!-- 本地保存的对话媒体（图片/视频）：账号内容，不随云备份与设备迁移 -->
+        <exclude domain="file" path="media/" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="agentmate_secure_prefs.xml" />
+        <!-- 小组件缓存：账号内容明文本地缓存，不迁移 -->
+        <exclude domain="sharedpref" path="widget_cache.xml" />
+        <!-- 离线缓存库（三件套：db / -wal / -shm）：对话内容不随云备份与设备迁移 -->
+        <exclude domain="database" path="agentmate_cache.db" />
+        <exclude domain="database" path="agentmate_cache.db-wal" />
+        <exclude domain="database" path="agentmate_cache.db-shm" />
+        <!-- 本地保存的对话媒体（图片/视频）：账号内容，不随云备份与设备迁移 -->
+        <exclude domain="file" path="media/" />
+    </device-transfer>
+</data-extraction-rules>

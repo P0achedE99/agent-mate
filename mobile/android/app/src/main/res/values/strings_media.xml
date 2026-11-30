@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 本地媒体第二步（设置页「图片与视频」+ 长按保存到相册）新增文案；
+     与 values/strings.xml 分文件维护，避免与并行任务冲突 -->
+<resources>
+    <!-- 设置入口与页面标题 -->
+    <string name="settings_entry_media">图片与视频</string>
+    <string name="media_settings_title">图片与视频</string>
+    <string name="media_settings_subtitle">对话里的图片和视频在云端只保留 7 天，收到后会自动保存到本应用，之后打开优先用本地文件、不再消耗流量。</string>
+
+    <!-- 「视频仅在 Wi-Fi 下自动保存」开关 -->
+    <string name="media_settings_wifi_title">视频仅在 Wi-Fi 下自动保存</string>
+    <string name="media_settings_wifi_off_hint">关闭时图片和视频在任何网络下都自动保存；打开后图片仍随时保存，视频等到 Wi-Fi 等不限流量的网络才保存。</string>
+    <string name="media_settings_wifi_on_hint">已打开：图片仍随时保存，视频等到 Wi-Fi 等不限流量的网络才自动保存。</string>
+
+    <!-- 本地空间上限单选 -->
+    <string name="media_settings_cap_title">本地空间上限</string>
+    <string name="media_settings_cap_hint">超过上限后自动清理最久没打开的文件；单个文件比上限还大时不下载。</string>
+    <string name="media_settings_cap_unlimited">不限制</string>
+    <string name="media_settings_cap_512mb">512 MB</string>
+    <string name="media_settings_cap_1gb">1 GB</string>
+    <string name="media_settings_cap_2gb">2 GB</string>
+    <string name="media_settings_cap_5gb">5 GB</string>
+    <string name="media_settings_cap_10gb">10 GB</string>
+
+    <!-- 占用与清空 -->
+    <string name="media_settings_usage_title">已占用</string>
+    <string name="media_settings_usage_hint">应用内已保存的图片和视频共占用的空间。</string>
+    <string name="media_settings_clear_title">清空已保存的图片和视频</string>
+    <string name="media_settings_clear_hint">只清应用内的缓存副本，不影响已保存到相册的文件。</string>
+    <string name="media_settings_clear_confirm_title">清空已保存的图片和视频？</string>
+    <string name="media_settings_clear_confirm_text">应用内保存的图片和视频会全部删除，之后打开将重新下载。已保存到相册的文件不受影响。</string>
+    <string name="media_settings_clear_confirm_button">确认清空</string>
+    <string name="media_settings_cleared">已清空应用内保存的图片和视频</string>
+    <string name="media_settings_clear_failed">清空失败，请稍后重试</string>
+
+    <string name="media_settings_usage_loading">统计中…</string>
+
+    <!-- 长按图片 / 视频保存到相册 -->
+    <string name="chat_media_save_to_gallery">保存到相册</string>
+    <string name="chat_media_saved_to_gallery">已保存到相册</string>
+    <string name="chat_media_gallery_downloading">正在下载…</string>
+    <string name="chat_media_gallery_expired">文件已过期，无法保存</string>
+    <string name="chat_media_gallery_offline">当前离线，无法保存</string>
+    <string name="chat_media_gallery_failed">保存到相册失败</string>
+    <string name="chat_media_gallery_permission_denied">未授予「存储」权限，无法保存到相册</string>
+    <string name="chat_media_gallery_permission_rationale">保存到相册需要「存储」权限，用于把图片和视频写入系统相册。请在系统设置的权限里允许「存储」后重试。</string>
+    <string name="chat_media_gallery_open_settings">去设置</string>
+
+    <!-- 视频卡片的占位说明（本地副本与在线地址都不可用时） -->
+    <string name="chat_media_video_offline">离线，联网后可播放</string>
+    <string name="chat_media_video_failed">视频保存失败，刷新会话后自动重试</string>
+</resources>

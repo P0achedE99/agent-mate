@@ -1,0 +1,27 @@
+# AgentMate 网站（Vue 单页应用）的镜像：多阶段构建，产物是静态文件 + nginx。
+# 构建上下文 = 仓库的 web/ 目录（pnpm 工作区：client + packages/*）。
+# nginx 的站点配置不在镜像里，由 compose 用卷挂进去（nginx/web.conf）。
+
+# syntax=docker/dockerfile:1.7
+ARG NODE_VERSION=22
+
+FROM node:${NODE_VERSION}-alpine AS build
+# pnpm 主版本与仓库的 pnpm-lock.yaml（lockfileVersion 9.0）对应：pnpm 9 / 10
+ARG PNPM_VERSION=10
+RUN corepack enable && corepack prepare pnpm@${PNPM_VERSION} --activate
+WORKDIR /app
+
+# 先拷工作区清单，利用层缓存
+COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./
+COPY client/package.json client/package.json
+COPY packages packages
+RUN --mount=type=cache,target=/root/.local/share/pnpm/store \
+    pnpm install --frozen-lockfile
+
+COPY . .
+# 与仓库的构建命令一致（先构建设计令牌包，再类型检查 + 打包）
+RUN pnpm build
+
+FROM nginx:1.27-alpine
+COPY --from=build /app/client/dist /usr/share/nginx/html
+EXPOSE 80

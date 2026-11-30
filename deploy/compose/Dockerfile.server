@@ -1,0 +1,37 @@
+# AgentMate 接口服务与 Worker 共用的镜像：多阶段构建，产物是两个静态二进制。
+# 迁移 SQL 已嵌入二进制（migrations/migrate.go），镜像里不需要带 SQL 文件。
+# 构建上下文 = 仓库的 server/ 目录（见同目录 docker-compose.yml 的 build 段）。
+
+# syntax=docker/dockerfile:1.7
+ARG GO_VERSION=1.27
+
+FROM golang:${GO_VERSION}-alpine AS build
+# 国内拉模块走代理；服务器在海外时可改成 direct
+ARG GOPROXY=https://goproxy.cn,direct
+ENV CGO_ENABLED=0 GOOS=linux GOFLAGS=-mod=readonly GOPROXY=${GOPROXY}
+WORKDIR /src
+
+# 先拷依赖清单，利用层缓存：代码变了不用重新下载模块。
+# -mod=readonly 禁止构建期悄悄改写 go.mod / go.sum；verify 校验模块缓存与
+# go.sum 的哈希一致，两者共同保证依赖清单在构建中只读且未被篡改。
+COPY go.mod go.sum ./
+RUN --mount=type=cache,target=/go/pkg/mod go mod download && \
+    go mod verify
+
+COPY . .
+RUN --mount=type=cache,target=/go/pkg/mod \
+    --mount=type=cache,target=/root/.cache/go-build \
+    go build -trimpath -ldflags="-s -w" -o /out/agentmate-server ./cmd/server && \
+    go build -trimpath -ldflags="-s -w" -o /out/agentmate-worker ./cmd/worker
+
+# 运行层：alpine 只为了带 tzdata、CA 证书与 busybox wget（健康检查用）；
+# 二进制是静态链接的，换成 distroless 也可以，届时健康检查要改用二进制自带的方式。
+FROM alpine:3.20
+RUN apk add --no-cache ca-certificates tzdata && \
+    adduser -D -u 10001 -h /opt/agentmate agentmate
+COPY --from=build /out/agentmate-server /out/agentmate-worker /opt/agentmate/
+USER agentmate
+WORKDIR /opt/agentmate
+EXPOSE 18090 18091
+# 默认起接口服务；Worker 由 compose 覆盖 entrypoint；迁移由 compose 传 --migrate
+ENTRYPOINT ["/opt/agentmate/agentmate-server"]

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 桌面小组件在暗色模式下的颜色（取 ui/theme BrandPalette.dark，亮色默认在 values/colors.xml） -->
+<resources>
+    <color name="widget_surface">#202737</color>
+    <color name="widget_chip">#2B3447</color>
+    <color name="widget_on_surface">#ECEEF2</color>
+    <color name="widget_on_surface_secondary">#A3ABB8</color>
+    <color name="widget_on_surface_disabled">#6E7684</color>
+    <color name="widget_primary">#8EA6FB</color>
+    <color name="widget_on_primary">#0A1440</color>
+    <color name="widget_accent">#22D3EE</color>
+</resources>

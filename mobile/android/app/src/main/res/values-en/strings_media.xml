@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 本地媒体第二步（设置页「图片与视频」+ 长按保存到相册）新增文案；
+     与 values/strings.xml 分文件维护，避免与并行任务冲突 -->
+<resources>
+    <!-- 设置入口与页面标题 -->
+    <string name="settings_entry_media">Images &amp; videos</string>
+    <string name="media_settings_title">Images &amp; videos</string>
+    <string name="media_settings_subtitle">Images and videos in chats are kept in the cloud for only 7 days. They are saved to this app automatically, so opening them later uses the local copy without consuming data.</string>
+
+    <!-- 「视频仅在 Wi-Fi 下自动保存」开关 -->
+    <string name="media_settings_wifi_title">Save videos on Wi-Fi only</string>
+    <string name="media_settings_wifi_off_hint">When off, images and videos are saved on any network. When on, images are still saved anytime, while videos wait for an unmetered network such as Wi-Fi.</string>
+    <string name="media_settings_wifi_on_hint">On: images are still saved anytime, while videos wait for an unmetered network such as Wi-Fi.</string>
+
+    <!-- 本地空间上限单选 -->
+    <string name="media_settings_cap_title">Local storage limit</string>
+    <string name="media_settings_cap_hint">Once the limit is exceeded, files not opened for the longest time are cleaned up automatically. Files larger than the limit are not downloaded.</string>
+    <string name="media_settings_cap_unlimited">Unlimited</string>
+    <string name="media_settings_cap_512mb">512 MB</string>
+    <string name="media_settings_cap_1gb">1 GB</string>
+    <string name="media_settings_cap_2gb">2 GB</string>
+    <string name="media_settings_cap_5gb">5 GB</string>
+    <string name="media_settings_cap_10gb">10 GB</string>
+
+    <!-- 占用与清空 -->
+    <string name="media_settings_usage_title">Used</string>
+    <string name="media_settings_usage_hint">Space used by images and videos saved inside this app.</string>
+    <string name="media_settings_usage_loading">Calculating…</string>
+    <string name="media_settings_clear_title">Clear saved images and videos</string>
+    <string name="media_settings_clear_hint">Only clears the copies inside the app; files saved to your gallery are not affected.</string>
+    <string name="media_settings_clear_confirm_title">Clear saved images and videos?</string>
+    <string name="media_settings_clear_confirm_text">All copies saved inside the app will be deleted and downloaded again when opened. Files saved to your gallery are not affected.</string>
+    <string name="media_settings_clear_confirm_button">Clear</string>
+    <string name="media_settings_cleared">Cleared saved images and videos</string>
+    <string name="media_settings_clear_failed">Failed to clear, try again later</string>
+
+    <!-- 长按图片 / 视频保存到相册 -->
+    <string name="chat_media_save_to_gallery">Save to gallery</string>
+    <string name="chat_media_saved_to_gallery">Saved to gallery</string>
+    <string name="chat_media_gallery_downloading">Downloading…</string>
+    <string name="chat_media_gallery_expired">File expired, cannot save</string>
+    <string name="chat_media_gallery_offline">Offline, cannot save</string>
+    <string name="chat_media_gallery_failed">Failed to save to gallery</string>
+    <string name="chat_media_gallery_permission_denied">Storage permission was not granted, so nothing was saved to the gallery</string>
+    <string name="chat_media_gallery_permission_rationale">Saving to the gallery needs the Storage permission to write images and videos into the system gallery. Allow Storage in the system settings and try again.</string>
+    <string name="chat_media_gallery_open_settings">Open settings</string>
+
+    <!-- 视频卡片的占位说明（本地副本与在线地址都不可用时） -->
+    <string name="chat_media_video_offline">Offline — playable once back online</string>
+    <string name="chat_media_video_failed">Video save failed. It retries on the next conversation refresh</string>
+</resources>

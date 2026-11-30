@@ -1,0 +1,8 @@
+packages:
+  - client
+  - packages/*
+
+# pnpm 10 默认拦截依赖的构建脚本，这里显式放行确有构建产物的包
+onlyBuiltDependencies:
+  - esbuild
+  - '@tailwindcss/oxide'

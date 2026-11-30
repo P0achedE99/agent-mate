@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 智能体切片（列表/详情/编辑）新增文案。strings.xml 由其它切片并行维护，避免同文件冲突 -->
+<resources>
+    <!-- 编辑页详情加载失败：重试无法触发（ViewModel 未暴露重载入口），按钮如实标注为返回 -->
+    <string name="agents_editor_error_back">返回</string>
+
+    <!-- 熟悉度（智能体详情页卡片与列表徽标）：与网站 agents.familiarity 同口径 -->
+    <string name="agents_familiarity_title">熟悉度</string>
+    <string name="agents_familiarity_score_aria">熟悉度 %1$d / 100，%2$s</string>
+    <string name="agents_familiarity_level_stranger">初识</string>
+    <string name="agents_familiarity_level_acquainted">认识</string>
+    <string name="agents_familiarity_level_familiar_with">了解</string>
+    <string name="agents_familiarity_level_close">熟悉</string>
+    <string name="agents_familiarity_level_kindred">默契</string>
+    <string name="agents_familiarity_summary_none">我们还没聊过天，聊得越多，我就越了解你。</string>
+    <string name="agents_familiarity_summary_chat">我们聊了 %1$d 次、一共 %2$d 条消息</string>
+    <string name="agents_familiarity_summary_memory">记得 %1$d 件关于你的事</string>
+    <string name="agents_familiarity_summary_profile">还为你整理了一份用户画像</string>
+    <!-- 说明句片段之间的分隔符：引号保住英文文案里的尾随空格 -->
+    <string name="agents_familiarity_summary_join">"，"</string>
+    <string name="agents_familiarity_metric_chat">交流</string>
+    <string name="agents_familiarity_chat_value">%1$d 次会话 · %2$d 条消息</string>
+    <string name="agents_familiarity_metric_memory">记得的事</string>
+    <string name="agents_familiarity_memory_own_value">专属记忆 %1$d 条</string>
+    <string name="agents_familiarity_memory_shared_value">通用记忆 %1$d 条</string>
+    <string name="agents_familiarity_metric_profile">用户画像</string>
+    <string name="agents_familiarity_profile_ready">已整理</string>
+    <string name="agents_familiarity_profile_missing">还没有</string>
+    <string name="agents_familiarity_tips_title">让它更懂你</string>
+    <string name="agents_familiarity_tip_enable_memory">开启记忆，我会慢慢记住你的偏好</string>
+    <string name="agents_familiarity_tip_chat_more">多来聊聊，聊得越多我越懂你</string>
+    <string name="agents_familiarity_tip_build_profile">完善你的用户画像，让我更了解你</string>
+    <string name="agents_familiarity_load_failed">熟悉度加载失败</string>
+</resources>

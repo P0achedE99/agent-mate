@@ -1,0 +1,321 @@
+AgentMate 许可文件 / AgentMate License
+
+版权所有 (c) 黄景豪
+
+======================================================================
+第一部分 / Part 1: 附加条款 / Additional Terms
+======================================================================
+
+本许可文件由两部分组成：第一部分为适用于本软件的附加条款，第二部分为
+Apache License 2.0 官方英文全文。两部分合起来构成一个整体许可（下称
+「本许可」）。除附加条款另有规定外，本软件按第二部分的 Apache License 2.0
+授权。
+
+This license file consists of two parts: the Additional Terms applicable to
+the Software (Part 1) and the official English text of the Apache License 2.0
+(Part 2). The two parts together constitute a single license (the "License").
+Except as provided in the Additional Terms, the Software is licensed to you
+under the Apache License 2.0 set out in Part 2.
+
+----------------------------------------------------------------------
+1. 销售限制 / Restriction on Selling
+----------------------------------------------------------------------
+
+中文：在不限制本许可其他条款的前提下，依本许可授予的权利不包含、且本许可
+不授予你「销售」本软件的权利。本条所称「销售」，指为换取费用或其他对价，
+向第三方提供其价值全部或实质部分来自本软件功能的产品或服务，包括但不限于：
+以收费方式许可本软件；基于本软件提供收费的托管或在线服务（SaaS）；将本软件
+的全部或实质部分并入付费产品后再分发。前述限制有一项例外：为使用本软件之
+目的而提供的付费支持、集成或定制服务不在限制之列，前提是该产品或服务的
+价值并非实质来自本软件本身的功能。
+
+English: Notwithstanding the other provisions of this License, the rights
+granted hereunder shall not include, and this License does not grant to you,
+the right to Sell the Software. For purposes of this provision, "Sell" means
+providing to third parties, for a fee or other consideration (including,
+without limitation, fees for hosting or online services), a product or
+service whose value derives, entirely or substantially, from the
+functionality of the Software. This includes, without limitation, licensing
+the Software for a fee, offering paid hosting or online services based on the
+Software, and redistributing the Software as all or a substantial part of a
+paid product. By way of exception, paid support, integration, or
+customization services offered for the purpose of enabling use of the
+Software are not restricted, provided that the value of such product or
+service does not derive substantially from the functionality of the Software
+itself.
+
+----------------------------------------------------------------------
+2. 品牌与商标 / Branding and Trademarks
+----------------------------------------------------------------------
+
+中文：「AgentMate」名称、Logo 与应用图标，以及 docs/branding/ 与
+scripts/branding/ 目录下的视觉资产，不随本许可授权。衍生作品不得以可能
+引起混淆的方式使用前述名称与资产；如实、非误导性地说明来源（例如
+「基于 AgentMate」）不受此限。
+
+English: The "AgentMate" name, logo and application icon, together with the
+visual assets under docs/branding/ and scripts/branding/, are not licensed
+under this License. Derivative works must not use the foregoing name and
+assets in any manner likely to cause confusion; truthful, non-misleading
+statements of origin (for example, "based on AgentMate") are not restricted.
+
+----------------------------------------------------------------------
+3. 与 Apache License 2.0 的关系 / Relationship to the Apache License 2.0
+----------------------------------------------------------------------
+
+中文：除上述附加条款外，本软件按第二部分的 Apache License 2.0 授权。
+附加条款与 Apache License 2.0 的规定相冲突时，以附加条款为准；附加条款
+不撤销 Apache License 2.0 授予的其它任何权利。
+
+English: Except for the Additional Terms above, the Software is licensed
+under the Apache License 2.0 set out in Part 2. Where the Additional Terms
+conflict with the provisions of the Apache License 2.0, the Additional Terms
+prevail; the Additional Terms do not revoke any other rights granted under
+the Apache License 2.0.
+
+----------------------------------------------------------------------
+4. 第三方组件 / Third-Party Components
+----------------------------------------------------------------------
+
+中文：本软件引用的第三方组件保持其各自的原始许可，不受上述附加条款约束。
+第三方许可清单见仓库根目录的 THIRD_PARTY_LICENSES.md。
+
+English: Third-party components included in the Software remain under their
+own respective licenses and are not subject to the Additional Terms above.
+See THIRD_PARTY_LICENSES.md at the repository root for the third-party
+license list.
+
+----------------------------------------------------------------------
+5. 如实声明 / Honest Declaration
+----------------------------------------------------------------------
+
+中文：因包含上述附加条款，本许可不属于 OSI（Open Source Initiative，开放
+源代码促进会）定义的开源许可证。
+
+English: Because of the Additional Terms above, this License is not an
+open-source license as defined by the Open Source Initiative (OSI).
+
+----------------------------------------------------------------------
+6. 商业授权 / Commercial Licensing
+----------------------------------------------------------------------
+
+中文：如需不受第 1 条销售限制约束的商业授权，须另行取得版权所有者的书面授权。
+
+English: A commercial license not subject to the Sell restriction in
+provision 1 requires a separate written agreement with the copyright owner.
+
+======================================================================
+第二部分 / Part 2: Apache License 2.0（官方英文全文 / Official Text）
+======================================================================
+
+以下为 Apache License 2.0 官方英文全文，逐字未改。来源：本机 Go 模块缓存中
+随 github.com/minio/minio-go/v7 v7.4.1 分发的官方 LICENSE 文件（内容与
+www.apache.org/licenses/LICENSE-2.0.txt 发布文本一致）。
+
+The following is the official English text of the Apache License 2.0,
+reproduced verbatim and unmodified, taken from the LICENSE file distributed
+with github.com/minio/minio-go/v7 v7.4.1 in the local Go module cache.
+
+----------------------------------------------------------------------
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor
+      and subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.

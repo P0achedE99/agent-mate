@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 宽屏（≥600dp）的「口述速记」元数据：2×2 卡片在宽格桌面高约 290dp，
+     上界留到 320dp；图标/条形档布局需 64dp 高，minHeight/minResizeHeight 同步 -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:minWidth="110dp"
+    android:minHeight="64dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="1"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="64dp"
+    android:maxResizeWidth="320dp"
+    android:maxResizeHeight="320dp"
+    android:updatePeriodMillis="1800000"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen"
+    android:initialLayout="@layout/widget_voice_note"
+    android:previewLayout="@layout/widget_voice_note_preview"
+    android:description="@string/widget_voice_note_description"
+    tools:targetApi="s" />

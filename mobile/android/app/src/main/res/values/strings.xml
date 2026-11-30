@@ -1,0 +1,1481 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgentMate</string>
+    <string name="brand_slogan">你的个人智能体</string>
+
+    <!-- 启动页 -->
+    <string name="splash_reconnecting">连接服务器中，正在自动重试…</string>
+    <string name="splash_retry_now">立即重试</string>
+
+    <!-- 通用 -->
+    <string name="common_retry">重试</string>
+    <string name="common_cancel">取消</string>
+    <string name="common_save">保存</string>
+    <string name="common_delete">删除</string>
+    <string name="common_edit">编辑</string>
+    <string name="common_unset">未设置</string>
+    <string name="cd_back">返回</string>
+
+    <!-- 表单字段 -->
+    <string name="field_email_label">邮箱</string>
+    <string name="field_email_placeholder">请输入邮箱</string>
+    <string name="field_error_email_required">请输入邮箱</string>
+    <string name="field_error_email_format">邮箱格式不正确</string>
+    <string name="field_password_label">密码</string>
+    <string name="field_password_placeholder">请输入密码</string>
+    <string name="field_error_password_required">请输入密码</string>
+    <string name="field_error_password_length">密码至少 8 位</string>
+    <string name="field_password_show">显示密码</string>
+    <string name="field_password_hide">隐藏密码</string>
+
+    <!-- 登录页 -->
+    <string name="login_subtitle">登录后开始与你的智能体对话</string>
+    <string name="login_submit">登录</string>
+
+    <!-- 强制改密（待改密码账号被 403/11109 拦住时的独占页面） -->
+    <string name="force_change_password_title">设置新密码</string>
+    <string name="force_change_password_notice">管理员已为你启用首次登录改密：设置新密码后才能继续使用 AgentMate。</string>
+
+    <!-- 密码确认提示（注册页已下线，改密页继续使用） -->
+    <string name="register_error_confirm_required">请再次输入密码</string>
+    <string name="register_error_confirm_mismatch">两次输入的密码不一致</string>
+
+    <!-- 应用壳与导航 -->
+    <string name="nav_chat">对话</string>
+    <string name="nav_agents">智能体</string>
+    <string name="nav_todo">待办</string>
+    <string name="nav_finance">记账</string>
+    <string name="nav_automation">自动化</string>
+    <string name="nav_settings">设置</string>
+    <string name="shell_new_chat">新建对话</string>
+
+    <!-- 汉堡抽屉（2026-11-28 导航重构：去底部页签，打开应用直接进主对话） -->
+    <string name="cd_drawer_open">打开菜单</string>
+    <string name="cd_drawer_search">搜索会话</string>
+    <string name="drawer_entry_new_chat">新对话</string>
+    <string name="drawer_entry_agent_tasks">自主任务</string>
+    <string name="drawer_view_all">查看全部</string>
+    <string name="drawer_section_pinned">置顶</string>
+    <string name="drawer_section_recent">最近</string>
+    <string name="drawer_section_menu">分区操作</string>
+    <string name="drawer_action_multi_select">多选整理</string>
+    <string name="drawer_action_archived">已归档</string>
+    <string name="drawer_action_all_sessions">全部会话</string>
+    <string name="drawer_main_row_open">打开主对话</string>
+    <string name="drawer_recent_empty">最近没有会话</string>
+    <string name="drawer_bottom_profile">账号与设置</string>
+    <string name="drawer_bottom_notifications">通知中心</string>
+    <string name="drawer_bottom_settings">设置</string>
+
+    <!-- 全部功能页（抽屉「查看全部」）：只放安卓上已有的页面 -->
+    <string name="all_features_title">全部功能</string>
+
+    <!-- 全部会话页（原首页会话列表整体迁入） -->
+    <string name="sessions_title">全部会话</string>
+
+    <!-- 自主任务（下达目标 → 后台执行 → 查看步骤与结果） -->
+    <string name="agent_tasks_title">自主任务</string>
+    <string name="agent_tasks_empty">还没有自主任务</string>
+    <string name="agent_tasks_empty_hint">点右上角「新建」下达一个目标</string>
+    <!-- 大屏双栏（2026-11-29）：右栏未选中时的引导占位（智能体 / 自主任务两处） -->
+    <string name="list_detail_agent_placeholder">选择一个智能体查看详情</string>
+    <string name="list_detail_task_placeholder">选择一个任务查看详情</string>
+    <string name="cd_agent_task_create">新建任务</string>
+    <string name="agent_tasks_detail_title">任务详情</string>
+    <string name="agent_tasks_tab_active">进行中</string>
+    <string name="agent_tasks_tab_paused">已暂停</string>
+    <string name="agent_tasks_tab_completed">已完成</string>
+    <string name="agent_tasks_tab_ended">已结束</string>
+    <string name="agent_tasks_status_queued">排队中</string>
+    <string name="agent_tasks_status_running">运行中</string>
+    <string name="agent_tasks_status_paused">已暂停</string>
+    <string name="agent_tasks_status_completed">已完成</string>
+    <string name="agent_tasks_status_failed">失败</string>
+    <string name="agent_tasks_status_cancelled">已取消</string>
+    <string name="agent_tasks_status_timeout">已超时</string>
+    <string name="agent_tasks_pause_reason_user">用户暂停</string>
+    <string name="agent_tasks_pause_reason_confirm">等待你确认</string>
+    <string name="agent_tasks_pause_reason_limit">已达上限</string>
+    <string name="agent_tasks_pause_reason_error">出错待处理</string>
+    <!-- 运行中已请求暂停（执行侧在轮间收口成 paused）：与「用户暂停」区分 -->
+    <string name="agent_tasks_pause_requested">暂停请求中</string>
+    <string name="agent_tasks_pause_requested_note">将在本轮结束后暂停</string>
+    <string name="agent_tasks_pause_hint_running">点击暂停后，任务会在当前轮执行结束后暂停</string>
+    <string name="agent_tasks_open_conversation">回到发起对话</string>
+    <string name="agent_tasks_go_main_confirm">去主对话确认</string>
+    <string name="agent_tasks_confirm_in_main">请到主对话里确认</string>
+    <string name="agent_tasks_await_confirm_note">任务正在等待敏感操作确认，批准后会自动继续执行</string>
+    <string name="agent_tasks_paused_because">暂停原因：%1$s</string>
+    <string name="agent_tasks_agent_line">智能体：%1$s</string>
+    <string name="agent_tasks_unknown_agent">未知智能体</string>
+    <string name="agent_tasks_elapsed_line">已用 %1$s</string>
+    <string name="agent_tasks_duration_seconds">%1$d 秒</string>
+    <string name="agent_tasks_duration_minutes">%1$d 分钟</string>
+    <string name="agent_tasks_duration_hours_minutes">%1$d 小时 %2$d 分钟</string>
+    <string name="agent_tasks_steps_line">步骤 %1$d/%2$d</string>
+    <string name="agent_tasks_steps_preparing">准备中</string>
+    <string name="agent_tasks_cost_line">费用：¥%1$s</string>
+    <string name="agent_tasks_created_line">创建于 %1$s</string>
+    <string name="agent_tasks_context_line">背景：%1$s</string>
+    <string name="agent_tasks_load_more">加载更多</string>
+    <string name="agent_tasks_loading_more">正在加载…</string>
+    <string name="agent_tasks_section_steps">执行步骤</string>
+    <string name="agent_tasks_section_result">结果</string>
+    <string name="agent_tasks_error_section">失败原因</string>
+    <string name="agent_tasks_section_usage">用量</string>
+    <string name="agent_tasks_step_type_think">思考</string>
+    <string name="agent_tasks_step_type_tool">工具</string>
+    <string name="agent_tasks_step_type_message">消息</string>
+    <string name="agent_tasks_step_status_running">执行中</string>
+    <string name="agent_tasks_step_status_done">已完成</string>
+    <string name="agent_tasks_step_status_failed">失败</string>
+    <string name="agent_tasks_step_status_skipped">已跳过</string>
+    <string name="agent_tasks_step_duration">耗时 %1$s</string>
+    <string name="agent_tasks_step_input">输入</string>
+    <string name="agent_tasks_step_output">输出</string>
+    <string name="agent_tasks_rounds_line">轮数：%1$d</string>
+    <string name="agent_tasks_rounds_line_with_limit">轮数：%1$d/%2$d</string>
+    <string name="agent_tasks_tokens_line">Token：%1$d 输入 / %2$d 输出</string>
+    <string name="agent_tasks_action_pause">暂停</string>
+    <string name="agent_tasks_action_resume">恢复</string>
+    <string name="agent_tasks_action_cancel">取消</string>
+    <string name="agent_tasks_action_delete">删除</string>
+    <string name="agent_tasks_delete_title">删除这个任务？</string>
+    <string name="agent_tasks_delete_text">删除后任务与其全部执行步骤一并移除；已产生的会话与消息不受影响</string>
+    <string name="agent_tasks_deleted_toast">任务已删除</string>
+    <string name="agent_tasks_resume_title">恢复任务</string>
+    <string name="agent_tasks_resume_guidance_label">补充指示（可选）</string>
+    <string name="agent_tasks_resume_info_rounds">已用轮数：%1$s</string>
+    <string name="agent_tasks_resume_info_cost">已对账费用：%1$s</string>
+    <string name="agent_tasks_resume_info_cost_none">暂无</string>
+    <string name="agent_tasks_resume_limits_note">以下两项只在放宽上限时需要；清空则沿用任务原约束</string>
+    <string name="agent_tasks_resume_rounds_label">放宽轮数上限</string>
+    <string name="agent_tasks_resume_rounds_hint">范围 1–100，指最多执行几轮工具；必须大于已用轮数；清空沿用原约束</string>
+    <string name="agent_tasks_resume_cost_label">放宽费用上限（元）</string>
+    <string name="agent_tasks_resume_cost_hint">按已对账的累计费用判定，对账有延迟；填 0 表示不限制；清空沿用原约束</string>
+    <string name="agent_tasks_resume_error_rounds_invalid">轮数上限必须是 1–100 的整数</string>
+    <string name="agent_tasks_resume_error_rounds_below_used">轮数上限必须大于已用轮数（%1$d）</string>
+    <string name="agent_tasks_resume_error_cost_invalid">费用上限必须是 0–10000 之间的金额（元，最多两位小数）</string>
+    <string name="agent_tasks_create_title">下达目标</string>
+    <string name="agent_tasks_create_description">智能体会按目标自主执行，完成后在这里给出结果</string>
+    <string name="agent_tasks_create_submit">开始执行</string>
+    <string name="agent_tasks_field_goal">目标</string>
+    <string name="agent_tasks_field_goal_placeholder">想让智能体完成什么</string>
+    <string name="agent_tasks_field_context">补充背景（可选）</string>
+    <string name="agent_tasks_field_agent">智能体</string>
+    <string name="agent_tasks_field_agent_placeholder">选择智能体</string>
+    <string name="agent_tasks_agent_empty_hint">需要一个「允许派发」的自建智能体；可以在智能体编辑页打开开关</string>
+    <string name="agent_tasks_agent_empty_action">去智能体编辑页</string>
+    <string name="agent_tasks_field_time_limit">时限（分钟）</string>
+    <string name="agent_tasks_field_time_limit_hint">1–480 分钟，缺省 90</string>
+    <!-- 口径（契约 constraints.cost_limit）：按已对账的累计费用判定，对账有延迟 -->
+    <string name="agent_tasks_field_cost_limit">费用上限（元，可选）</string>
+    <string name="agent_tasks_field_cost_limit_hint">超出后任务暂停，可放宽上限后恢复；按已对账的累计费用判定，对账有延迟</string>
+    <string name="agent_tasks_error_goal_required">请填写目标</string>
+    <string name="agent_tasks_error_goal_too_long">目标不能超过 4000 字</string>
+    <string name="agent_tasks_error_context_too_long">补充背景不能超过 4000 字</string>
+    <string name="agent_tasks_error_agent_required">请选择智能体</string>
+    <string name="agent_tasks_error_time_limit_invalid">时限须为 1–480 的整数</string>
+    <string name="agent_tasks_error_cost_limit_invalid">费用上限必须是 0–10000 之间的金额（元，最多两位小数）</string>
+    <!-- 视频附件（生视频产物挂回消息） -->
+    <string name="chat_video_processing">视频处理中</string>
+    <!-- 本地媒体保存：下载中提示与过期占位（服务端只保留 7 天） -->
+    <string name="chat_media_saving">保存中</string>
+    <string name="chat_media_image_expired">图片已过期</string>
+    <string name="chat_media_video_expired">视频已过期</string>
+    <string name="chat_media_document_expired">文件已过期</string>
+    <string name="chat_media_expiring_days">%1$d 天后过期</string>
+    <string name="chat_media_expiring_within_24h">24 小时内过期</string>
+    <string name="chat_media_offline">离线时不可用</string>
+    <string name="chat_media_video_unavailable">视频加载失败</string>
+
+    <!-- 主对话引导（打开应用直接进主对话） -->
+    <string name="main_boot_failed">主对话打开失败</string>
+
+    <!-- 会话列表 -->
+    <string name="session_list_title">对话</string>
+    <string name="session_search_hint">搜索会话</string>
+    <string name="session_list_empty">还没有会话，点右上角新建一个吧</string>
+    <string name="session_list_only_main_empty">还没有其它对话，点右上角新建一个吧</string>
+    <string name="session_list_section_recent">最近会话</string>
+    <string name="session_archived_empty">归档里还没有会话</string>
+    <string name="session_loading_more">正在加载…</string>
+    <string name="session_filter_all">全部</string>
+    <string name="session_filter_pinned">置顶</string>
+    <string name="session_filter_archived">归档</string>
+    <string name="session_pinned_badge">已置顶</string>
+    <string name="session_menu">会话操作</string>
+    <string name="session_action_rename">重命名</string>
+    <string name="session_action_pin">置顶</string>
+    <string name="session_action_unpin">取消置顶</string>
+    <string name="session_action_archive">归档</string>
+    <string name="session_action_unarchive">取消归档</string>
+    <string name="session_action_move_folder">移动到文件夹</string>
+    <string name="session_move_folder_title">「%1$s」移动到…</string>
+    <string name="session_rename_title">重命名会话</string>
+    <string name="session_delete_confirm_title">删除会话</string>
+    <string name="session_delete_confirm_text">确定删除「%1$s」吗？会话内的全部消息都会被删除。</string>
+    <string name="session_create_pick_agent">选择一个智能体开始对话</string>
+    <string name="session_create_empty">暂无可用智能体</string>
+    <string name="session_selected_count">已选 %1$d 个</string>
+    <string name="session_select_all">全选</string>
+    <string name="session_batch_delete">删除所选</string>
+    <string name="session_batch_delete_confirm">确定删除选中的 %1$d 个会话吗？会话内的全部消息都会被删除。</string>
+
+    <!-- 主对话（T1）：长期存在的默认会话，只从首页顶部入口卡片进 -->
+    <string name="main_conversation_entry_title">主对话</string>
+    <string name="main_conversation_entry_subtitle">说要做的事、设提醒、记账，助手会记住</string>
+
+    <!-- 文件夹 -->
+    <string name="folder_create_title">新建文件夹</string>
+    <string name="folder_rename_title">重命名文件夹</string>
+    <string name="folder_delete_confirm_title">删除文件夹</string>
+    <string name="folder_delete_confirm_text">确定删除文件夹「%1$s」吗？里面的会话会回到未归类。</string>
+    <string name="folder_empty_hint">还没有文件夹，点筛选行末尾的号新建一个</string>
+    <string name="folder_move_out">移出文件夹</string>
+
+    <!-- 对话页 -->
+    <string name="chat_input_hint">给智能体发消息…</string>
+    <string name="chat_action_voice">语音输入</string>
+    <string name="chat_action_image">选择图片</string>
+    <string name="chat_action_document">附加文档</string>
+    <string name="chat_action_send">发送</string>
+    <string name="chat_action_stop">停止生成</string>
+    <!-- 「+」扩展面板：输入栏只留语音输入/输入框/发送，其余功能收进面板宫格 -->
+    <string name="chat_plus_expand">展开更多功能</string>
+    <string name="chat_plus_collapse">收起更多功能</string>
+    <string name="chat_plus_pane_title">更多功能面板</string>
+    <string name="chat_streaming_hint">正在输入</string>
+    <string name="chat_thinking">思考过程</string>
+    <!-- 对话过程反馈（状态行）：正文首字到达前显示「思考中/调用工具中 · N 秒」，
+         秒数从本轮发送起整条消息累计；用复数资源适配英文单复数 -->
+    <plurals name="chat_stream_status_thinking">
+        <item quantity="other">思考中 · %1$d 秒</item>
+    </plurals>
+    <plurals name="chat_stream_status_tool">
+        <item quantity="other">调用工具中 · %1$d 秒</item>
+    </plurals>
+    <string name="chat_tool_running">进行中</string>
+    <string name="chat_tool_success">已完成</string>
+    <string name="chat_tool_failed">失败</string>
+    <!-- 手绘白板（S20）：「＋」面板 → 手绘，导出 PNG 走图片附件路径 -->
+    <string name="whiteboard_entry">手绘</string>
+    <string name="whiteboard_title">手绘白板</string>
+    <string name="whiteboard_empty_hint">画一张草图，帮智能体理解你的意思</string>
+    <string name="whiteboard_eraser">橡皮擦</string>
+    <string name="whiteboard_width_label">笔迹粗细</string>
+    <string name="whiteboard_undo">撤销</string>
+    <string name="whiteboard_redo">重做</string>
+    <string name="whiteboard_clear">清空画布</string>
+    <string name="whiteboard_confirm_clear_title">清空画布？</string>
+    <string name="whiteboard_clear_confirm">确定要清空画布上的全部笔迹吗？</string>
+    <string name="whiteboard_clear_action">清空</string>
+    <string name="whiteboard_confirm_discard_title">丢弃未加入的笔迹？</string>
+    <string name="whiteboard_discard_confirm">画布上还有未加入的笔迹，确定丢弃并关闭吗？</string>
+    <string name="whiteboard_discard_action">丢弃</string>
+    <string name="whiteboard_keep_action">继续画</string>
+    <string name="whiteboard_submit">加入对话</string>
+    <string name="whiteboard_export_failed">手绘图导出失败，请重试</string>
+    <!-- 相邻联网工具调用合并组的标题；N 是组内的步数 -->
+    <string name="chat_tool_search_group">联网搜索 · %1$d 步</string>
+    <!-- 敏感操作确认卡（F6 / confirm.required） -->
+    <string name="chat_confirm_title">敏感操作确认</string>
+    <string name="chat_confirm_risk_hint">该操作由智能体发起，会直接执行外部动作，请先核对参数。</string>
+    <string name="chat_confirm_countdown">%1$s 内有效</string>
+    <string name="chat_confirm_expired">已超时</string>
+    <string name="chat_confirm_args_show">展开参数</string>
+    <string name="chat_confirm_args_hide">收起参数</string>
+    <string name="chat_confirm_allowed">已允许</string>
+    <string name="chat_confirm_rejected">已拒绝</string>
+    <string name="chat_confirm_invalid">该确认已失效</string>
+    <string name="chat_confirm_stopped">已停止</string>
+    <string name="chat_confirm_readonly">请在发起设备上确认</string>
+    <string name="chat_confirm_allow">允许一次</string>
+    <string name="chat_confirm_reject">拒绝</string>
+    <string name="chat_action_regenerate">重新生成</string>
+    <string name="chat_action_like">赞同</string>
+    <string name="chat_action_dislike">反面</string>
+    <string name="chat_action_edit">编辑重发</string>
+    <string name="chat_retry_regenerate">回答失败，点击重新生成</string>
+    <string name="chat_failed">回答生成失败</string>
+    <string name="chat_usage">输入 %1$d · 输出 %2$d · 费用 %3$s</string>
+    <!-- 会话费用行（B）：输入栏上方，数据来自会话用量摘要接口 -->
+    <string name="chat_usage_summary">输入 %1$d · 输出 %2$d · 费用 %3$s</string>
+    <string name="chat_usage_pending">%1$d 次待对账</string>
+    <string name="chat_usage_offline">输入 - · 输出 - · 费用 -</string>
+
+    <!-- 运行轨迹（调试模式）：助手消息下查看一次生成的过程记录；文案与网站端同源 -->
+    <string name="chat_trace_toggle">运行轨迹</string>
+    <string name="chat_trace_not_found">这条消息没有运行轨迹：生成时调试模式没有打开</string>
+    <string name="chat_trace_load_failed">运行轨迹加载失败</string>
+    <string name="chat_trace_status_completed">完成</string>
+    <string name="chat_trace_status_stopped">已停止</string>
+    <string name="chat_trace_status_failed">失败</string>
+    <string name="chat_trace_error_label">失败原因</string>
+    <string name="chat_trace_summary_stats">%1$d 轮 · 输入 %2$d · 输出 %3$d tokens · 耗时 %4$s 秒</string>
+    <string name="chat_trace_rounds_title">模型调用轮次</string>
+    <string name="chat_trace_empty_rounds">没有发起模型调用</string>
+    <string name="chat_trace_round_label">第 %1$d 轮</string>
+    <string name="chat_trace_round_tokens">输入 %1$d · 输出 %2$d</string>
+    <string name="chat_trace_duration_ms">%1$d ms</string>
+    <!-- 结束原因：契约枚举外的取值由调用方原样展示 -->
+    <string name="chat_trace_finish_tool_calls">调用工具</string>
+    <string name="chat_trace_finish_stop">生成回复</string>
+    <string name="chat_trace_finish_length">达到长度上限</string>
+    <string name="chat_trace_finish_stopped">已停止</string>
+    <string name="chat_trace_finish_error">出错</string>
+    <string name="chat_trace_tool_success">成功</string>
+    <string name="chat_trace_tool_failed">失败</string>
+    <string name="chat_trace_tool_skipped">未执行</string>
+    <string name="chat_trace_args_label">入参</string>
+    <string name="chat_trace_result_label">结果</string>
+    <string name="chat_trace_result_truncated">已截断</string>
+    <string name="chat_trace_expand">展开</string>
+    <string name="chat_trace_collapse">收起</string>
+    <string name="chat_trace_context_title">发给模型的上下文</string>
+    <string name="chat_trace_segments_title">提示词分段</string>
+    <string name="chat_trace_segment_chars">%1$d 字符</string>
+    <string name="chat_trace_history_title">历史回放</string>
+    <string name="chat_trace_history_line">回放 %1$d 条 · 约 %2$d tokens · 裁掉 %3$d 条</string>
+    <string name="chat_trace_summary_used">已用摘要</string>
+    <string name="chat_trace_summary_not_used">未用摘要</string>
+    <string name="chat_trace_memories_title">注入的记忆</string>
+    <string name="chat_trace_knowledge_title">命中的知识分块</string>
+    <string name="chat_trace_chunk_score">相似度 %1$s</string>
+    <string name="chat_trace_skills_title">技能包</string>
+    <string name="chat_trace_events_title">诊断事件</string>
+    <string name="chat_trace_sysprompt_title">最终系统提示词</string>
+
+    <!-- 主动消息与提醒卡片（T1 主对话） -->
+    <string name="chat_origin_reminder">提醒</string>
+    <string name="chat_origin_automation">自动化</string>
+    <string name="chat_origin_task_report">任务汇报</string>
+    <string name="chat_origin_task_confirm">任务确认</string>
+    <string name="chat_origin_system">系统</string>
+    <string name="chat_reminder_missed">错过的提醒</string>
+    <string name="chat_reminder_due_at">原定时间：%1$s</string>
+    <string name="chat_reminder_action_complete">完成</string>
+    <string name="chat_reminder_action_snooze_1h">推迟 1 小时</string>
+    <string name="chat_reminder_action_snooze_tomorrow">推迟到明天</string>
+    <string name="chat_reminder_done_toast">已完成</string>
+    <string name="chat_reminder_snoozed_toast">已推迟</string>
+    <!-- 自动化结果卡片（automation_run，随 origin=automation 的消息出现） -->
+    <string name="chat_automation_run_unnamed">自动化运行</string>
+    <string name="chat_automation_run_view_runs">查看运行记录</string>
+    <!-- 子 agent 任务卡片（task / task_confirm，随 origin=task 的消息出现） -->
+    <string name="chat_task_card_unnamed">子任务</string>
+    <string name="chat_task_confirm_title">子任务操作确认</string>
+    <string name="chat_task_confirm_approve">批准</string>
+    <string name="chat_task_confirm_reject">拒绝</string>
+    <string name="chat_task_confirm_approved">已批准，任务将继续执行</string>
+    <string name="chat_task_confirm_rejected">已拒绝，任务将跳过该操作</string>
+    <string name="chat_task_confirm_expired">该确认已超时，任务已按拒绝继续</string>
+    <string name="chat_task_confirm_answered">该确认已回答</string>
+    <string name="chat_task_confirm_invalid">该确认已失效或超时</string>
+    <string name="chat_scroll_to_bottom">回到底部</string>
+    <string name="chat_loading_earlier">正在加载更早消息…</string>
+    <string name="chat_empty_hint">开始和智能体对话吧</string>
+    <string name="chat_edit_banner">编辑后将以新分支重发</string>
+    <string name="chat_uploading">上传中</string>
+    <string name="chat_switch_agent">切换智能体</string>
+    <string name="chat_agent_of">智能体：%1$s · 点击切换</string>
+    <string name="chat_error_generation_lock">回复正在生成中，请稍候或先停止</string>
+    <string name="chat_error_upload_pending">附件还在上传中，请稍候</string>
+    <string name="chat_error_too_many_images">一次最多发 9 张图片</string>
+    <string name="chat_error_unsupported_document">仅支持 pdf、docx、xlsx、pptx、txt、md、html、csv 文档</string>
+    <string name="chat_error_document_too_large">文档超过 20 MB，无法发送</string>
+    <string name="chat_error_too_many_documents">一次最多发 3 个文档</string>
+    <string name="chat_error_stream_interrupted">网络中断，生成没有完成，请重新生成</string>
+    <string name="error_request_failed">请求失败，请稍后再试</string>
+    <string name="chat_delete_confirm_title">删除消息</string>
+    <string name="chat_delete_confirm_text">这条消息及其之后的对话都会被删除，确定吗？</string>
+    <string name="chat_branch_previous">上一条回复</string>
+    <string name="chat_branch_next">下一条回复</string>
+    <string name="chat_citation_page">第 %1$d 页</string>
+    <string name="chat_citation_snippet_title">引用片段</string>
+    <string name="chat_attachment_citation_snippet_title">附件引用片段</string>
+    <!-- 联网来源引用的折叠开关：N 是收起时被隐藏的来源条数 -->
+    <string name="chat_citation_web_expand">展开其余 %1$d 个来源</string>
+    <string name="chat_citation_web_collapse">收起</string>
+    <!-- 文档附件文件卡片的读取状态（契约 Attachment.text_status） -->
+    <string name="chat_doc_status_reading">读取中</string>
+    <string name="chat_doc_status_ready">已读取</string>
+    <string name="chat_doc_status_ready_pages">已读取 · %1$d 页</string>
+    <string name="chat_doc_status_failed">无法读取</string>
+    <string name="chat_doc_upload_failed">上传失败</string>
+    <string name="chat_empty_title">开始对话</string>
+    <string name="common_copy">复制</string>
+    <string name="common_loading">加载中…</string>
+
+    <!-- Markdown 附加渲染 -->
+    <string name="markdown_math_formula">公式</string>
+    <string name="markdown_mermaid_diagram">Mermaid 图</string>
+    <!-- 无障碍描述带上源文本：公式位图与 WebView 图对读屏是黑盒，读出源文本才可用 -->
+    <string name="markdown_math_formula_description">公式：%1$s</string>
+    <string name="markdown_mermaid_diagram_description">Mermaid 图：%1$s</string>
+    <!-- 链接的无障碍动作标签（读屏用户没有落点手势，动作按网址区分） -->
+    <string name="markdown_link_open_action">打开链接：%1$s</string>
+
+    <!-- 智能体 -->
+    <string name="agents_title">智能体</string>
+    <string name="agents_create">新建智能体</string>
+    <string name="agents_empty">还没有智能体</string>
+    <string name="agents_section_builtin">内置</string>
+    <string name="agents_section_mine">我的</string>
+    <string name="agents_badge_builtin">内置</string>
+    <string name="agents_no_chat_provider">还没有可用的对话渠道，智能体需要对话渠道才能回答</string>
+    <string name="agents_no_chat_provider_action">去添加服务渠道 →</string>
+    <string name="agents_editor_title_create">新建智能体</string>
+    <string name="agents_editor_title_edit">编辑智能体</string>
+    <string name="agents_field_name">名称</string>
+    <string name="agents_field_description">描述</string>
+    <string name="agents_field_system_prompt">系统提示词</string>
+    <string name="agents_field_model_config">模型配置</string>
+    <string name="agents_field_provider">服务渠道</string>
+    <string name="agents_field_model">模型</string>
+    <string name="agents_field_temperature">温度</string>
+    <string name="agents_field_top_p">Top-P</string>
+    <string name="agents_field_max_tokens">最大输出 token</string>
+    <string name="agents_field_greeting">开场白</string>
+    <string name="agents_field_suggested_questions">推荐问题</string>
+    <string name="agents_suggested_questions_hint">每行一个问题</string>
+    <string name="agents_field_tools">启用的工具</string>
+    <string name="agents_error_name_required">请输入名称</string>
+    <string name="agents_error_model_required">请选择模型</string>
+    <string name="agents_error_numeric">请输入有效数值（温度 0–2，Top-P 0–1，token ≥ 1）</string>
+    <string name="agents_model_config_summary">温度 %1$s · Top-P %2$s · 最大输出 %3$d token</string>
+    <string name="agents_question_bullet">· %1$s</string>
+    <string name="agents_action_clone">克隆使用</string>
+    <string name="agents_action_edit">编辑</string>
+    <string name="agents_action_delete">删除</string>
+    <string name="agent_avatar_pick">更换头像</string>
+    <string name="agent_avatar_clear">清除头像</string>
+    <string name="agent_avatar_upload_failed">头像上传失败</string>
+    <!-- 用 AI 生成头像（智能体形象）：入口、对话框与结果提示 -->
+    <string name="agent_avatar_generate">用 AI 生成</string>
+    <string name="agent_avatar_generate_title">用 AI 生成头像</string>
+    <string name="agent_avatar_generate_prompt_label">画面描述</string>
+    <string name="agent_avatar_generate_prompt_hint">描述想要的头像画面，例如「戴圆框眼镜的橘猫，水彩插画风格」。生成按张计费。</string>
+    <string name="agent_avatar_generate_prompt_required">请输入画面描述</string>
+    <string name="agent_avatar_generate_prompt_count">%1$d / 500</string>
+    <string name="agent_avatar_generate_submit">生成</string>
+    <string name="agent_avatar_generate_generating">生成中</string>
+    <string name="agent_avatar_generate_pending">已提交生成，完成后会自动换上</string>
+    <string name="agent_avatar_generate_done">头像已生成</string>
+    <string name="agent_avatar_generate_error_not_allowed">这个智能体不能生成头像</string>
+    <string name="agent_avatar_generate_error_rate_limited">生成太频繁，每小时最多 5 次，请稍后再试</string>
+    <string name="agent_avatar_generate_error_unavailable">生图服务暂时不可用，请稍后再试</string>
+    <string name="agent_avatar_generate_error_generic">生成头像失败，请稍后再试</string>
+    <string name="agent_variables_title">提示词变量</string>
+    <string name="agent_variables_hint">系统提示词中可用 {{变量名}} 声明变量，开会话时可填值</string>
+    <string name="agents_error_variables_invalid">占位符格式不合法：%1$s</string>
+    <string name="agent_variables_form_title">填写提示词变量</string>
+    <string name="agent_variables_empty_hint">留空则按空值处理</string>
+    <string name="agent_variables_none_hint">该智能体暂无声明变量</string>
+    <string name="agent_variables_save">保存并开始</string>
+    <string name="chat_variables_title">提示词变量</string>
+    <string name="chat_variables_entry">提示词变量</string>
+    <string name="agents_delete_conflict_text">有 %1$d 个会话正在使用这个智能体</string>
+    <string name="agents_delete_conflict_force">连同会话一起删除</string>
+    <string name="agents_delete_confirm_title">删除智能体</string>
+    <string name="agents_delete_confirm_text">确定删除「%1$s」吗？此操作不可恢复。</string>
+
+    <!-- 工具 -->
+    <string name="tool_web_search">联网搜索</string>
+    <string name="tool_fetch_url">抓取网页</string>
+    <string name="tool_current_time">当前时间</string>
+<string name="tool_weather">天气</string>
+    <string name="tool_calculator">计算器</string>
+    <string name="tool_knowledge_search">知识库检索</string>
+    <string name="tool_image_generation">图片生成</string>
+    <string name="tool_todo_manage">待办</string>
+    <string name="tool_expense_manage">记账</string>
+    <string name="tool_memory_manage">记忆</string>
+    <string name="tool_voice_note_manage">速记</string>
+    <string name="tool_automation_manage">自动化</string>
+    <!-- 运行时内置工具（对话 tool_calls 里出现、不在 enabled_tools 勾选清单里） -->
+    <string name="tool_read_attachment">读取附件</string>
+    <string name="tool_generate_image">生成图片</string>
+    <!-- 历史对话检索 / 读取与网页剪藏（任务与对话的过程条共用） -->
+    <string name="tool_history_search">检索历史对话</string>
+    <string name="tool_history_read">读取历史对话</string>
+    <string name="tool_clip_page">网页剪藏</string>
+    <string name="tool_generate_video">生视频</string>
+    <string name="tool_task_dispatch">派发子任务</string>
+    <!-- 读取技能包：命中触发词时的注入摘要与模型主动读取共用同一标识 -->
+    <string name="tool_skill_read">读取技能包</string>
+    <string name="tool_desc_web_search">联网搜索资料并汇总来源</string>
+    <string name="tool_desc_fetch_url">抓取网页正文内容</string>
+    <string name="tool_desc_current_time">获取当前的日期与时间</string>
+    <string name="tool_desc_calculator">四则与常用函数计算</string>
+    <string name="tool_desc_weather">查询城市当前天气与今明预报</string>
+    <string name="tool_desc_knowledge_search">从挂载的知识库里检索资料</string>
+    <string name="tool_desc_image_generation">在对话里生成图片（按张计费）</string>
+    <string name="tool_desc_todo_manage">代你创建、查询与完成待办</string>
+    <string name="tool_desc_expense_manage">代你记账、查流水与月度统计</string>
+
+    <!-- 智能体编辑页能力分区 -->
+    <string name="agents_tools_builtin">内置工具</string>
+    <string name="agents_tools_custom">自定义工具</string>
+    <string name="agents_tools_mcp">MCP 工具</string>
+    <string name="agents_tools_stale_title">已失效的引用</string>
+    <string name="agents_tools_stale_badge">已失效</string>
+    <string name="agents_tools_stale_remove">移除</string>
+    <string name="agents_list_load_failed">加载失败，点此重试</string>
+    <string name="agents_tools_custom_empty">还没有自定义工具，可在网页端的工具页创建</string>
+    <string name="agents_tools_mcp_empty">还没有 MCP 服务器，可在网页端的 MCP 页添加</string>
+    <string name="agents_tools_mcp_server_empty">该服务器还没有发现到工具，可在网页端重新发现</string>
+    <string name="agent_field_knowledge">知识库挂载</string>
+    <string name="agent_knowledge_empty">还没有可挂载的知识库，可在网页端的知识库页创建</string>
+    <string name="agent_field_memory">记忆</string>
+    <string name="agent_memory_desc">开启后该智能体的会话会召回与抽取记忆</string>
+    <!-- 记忆范围（T1）：全局共享池或独立池，随保存提交 -->
+    <string name="agents_memory_scope_title">记忆范围</string>
+    <string name="agents_memory_scope_global">全局记忆</string>
+    <string name="agents_memory_scope_isolated">独立记忆</string>
+    <string name="agents_memory_scope_desc">全局记忆与所有智能体共享一个记忆池；独立记忆只属于这个智能体。</string>
+    <!-- 语气：跟随用户偏好 / 固定语气 / 自定义（优先于用户设置），随保存提交 -->
+    <string name="agents_field_tone">语气</string>
+    <string name="agents_tone_follow">跟随我的设置</string>
+    <string name="agents_tone_auto">自适应</string>
+    <string name="agents_tone_warm">温暖亲切</string>
+    <string name="agents_tone_professional">专业严谨</string>
+    <string name="agents_tone_concise">简洁直接</string>
+    <string name="agents_tone_playful">轻松幽默</string>
+    <string name="agents_tone_gentle">温柔耐心</string>
+    <string name="agents_tone_custom">自定义</string>
+    <string name="agents_tone_hint_follow">跟随「对话偏好」里的回复语气，本智能体不单独覆盖</string>
+    <string name="agents_tone_hint_auto">本智能体始终按消息里的状态自动调整语气</string>
+    <string name="agents_tone_hint_warm">本智能体始终以温暖亲切的语气回复</string>
+    <string name="agents_tone_hint_professional">本智能体始终以专业严谨的语气回复</string>
+    <string name="agents_tone_hint_concise">本智能体始终以简洁直接的语气回复</string>
+    <string name="agents_tone_hint_playful">本智能体始终以轻松幽默的语气回复</string>
+    <string name="agents_tone_hint_gentle">本智能体始终以温柔耐心的语气回复</string>
+    <string name="agents_tone_hint_custom">按下方描述的语气回复</string>
+    <string name="agents_tone_custom_label">语气描述</string>
+    <string name="agents_tone_custom_placeholder">一句话描述想要的语气，例如：像一位耐心的登山向导</string>
+    <string name="agents_tone_custom_required">选择自定义语气时，请填写语气描述</string>
+    <string name="agents_tone_custom_value">自定义：%1$s</string>
+    <string name="agent_field_subagent">子 agent</string>
+    <string name="agent_subagent_desc">打开后该智能体在对话里可以把目标派给子 agent 后台执行；结果以任务汇报回到发起对话</string>
+
+    <!-- 智能体编辑页技能包区 -->
+    <string name="agent_field_skills">技能包</string>
+    <string name="agent_skills_count">已选 %1$d/%2$d</string>
+    <string name="agent_skills_empty">还没有技能包。写一份说明（如某台设备的配置步骤），挂上后智能体在相关提问时自动参考。</string>
+    <string name="agent_skills_hint">最多挂载 %1$d 个；问题命中触发词时直接参考正文，其余情况模型按需读取。</string>
+    <string name="agent_skill_badge_disabled">已停用</string>
+    <string name="agent_skill_create">新建技能包</string>
+    <string name="agent_skill_edit">编辑技能包</string>
+    <string name="agent_skill_enable_label">启用</string>
+    <string name="agent_skill_delete_confirm_title">删除技能包</string>
+    <string name="agent_skill_delete_confirm_text">删除「%1$s」？它会从所有智能体上取消挂载，对话历史不受影响。</string>
+    <string name="agent_skill_field_name">名称</string>
+    <string name="agent_skill_field_content">正文（Markdown）</string>
+    <string name="agent_skill_content_counter">%1$d/%2$d 字</string>
+    <string name="agent_skill_field_description">描述（可留空自动生成）</string>
+    <string name="agent_skill_field_triggers">触发词（换行或逗号分隔，可留空自动生成）</string>
+    <string name="agent_skill_pick_file">导入 .md 文件</string>
+    <string name="agent_skill_file_too_large">文件超过 2 MB，请精简后再导入</string>
+    <string name="agent_skill_file_type_unsupported">只支持 .md 或纯文本文件</string>
+    <string name="agent_skill_error_name_required">请输入名称</string>
+    <string name="agent_skill_error_name_too_long">名称不能超过 %1$d 字</string>
+    <string name="agent_skill_error_content_required">请输入正文或导入 .md 文件</string>
+    <string name="agent_skill_error_content_too_long">正文不能超过 %1$d 字</string>
+    <string name="agent_skill_error_triggers_invalid">触发词最多 %1$d 个、每个不超过 %2$d 字</string>
+    <string name="agent_skill_error_description_too_long">描述不能超过 %1$d 字</string>
+    <string name="agent_skill_error_trigger_too_short">触发词太短：含中文的至少 2 个字；纯英文或数字的至少 3 个字母或数字</string>
+    <string name="agent_skill_file_read_failed">文件读取失败，请重试</string>
+    <string name="agent_mount_not_synced">技能包挂载清单没有加载成功：本次保存未改动该智能体的挂载，可重新加载后再挂。</string>
+    <string name="account_data_export_save_failed">保存导出文件失败：目标位置可能生成了空文件或半截文件，请删除后重试。</string>
+    <string name="account_data_export_draft_missing">找不到已生成的导出文件（可能因应用重启）：已尽量删除目标位置的空文件，请重新导出。</string>
+    <string name="agent_skill_meta_fallback">描述与触发词的自动生成没有成功（描述暂取正文首段），建议补全后再挂载。</string>
+    <string name="agent_skill_mount_failed_prefix">技能包挂载保存失败：%1$s</string>
+
+    <!-- 设置 -->
+    <string name="settings_title">设置</string>
+    <string name="settings_account_not_loaded">未登录</string>
+    <string name="settings_services">服务渠道</string>
+    <string name="settings_providers">服务渠道管理</string>
+
+    <!-- 账号与数据（数据自主权） -->
+    <string name="account_data_title">账号与数据</string>
+    <string name="account_data_intro">这里集中管理你的数据：存储空间、导出全部数据、清空全部对话或注销账号。高危操作都需要输入当前密码二次确认。</string>
+    <string name="account_data_export_title">导出全部数据</string>
+    <string name="account_data_export_desc">生成一个 JSON 文件，包含账号资料、智能体、全部会话与消息、知识库、记忆、笔记、待办、速记、记账、自动化等全部数据。不含密码、令牌与各类密钥；图片等文件本体不打包，清单里给出文件名与大小，需要另行下载。</string>
+    <string name="account_data_clear_title">清空全部对话</string>
+    <string name="account_data_clear_desc">删除全部会话与消息，正在进行的生成会停止。智能体、记忆、笔记、待办、自动化都不受影响；主对话删掉后下次进入会自动重建。</string>
+    <string name="account_data_delete_title">注销账号</string>
+    <string name="account_data_delete_desc">注销不可恢复：登录态立即失效，无法再登录；你的全部数据由后台安全清理（需要一点时间），完成后账号被彻底删除。</string>
+    <string name="account_data_dialog_export_desc">导出生成后请选择保存位置，保存为一个 JSON 文件。请输入当前密码确认。</string>
+    <string name="account_data_dialog_clear_desc">全部会话与消息将被删除，此操作不可恢复。请输入当前密码确认。</string>
+    <string name="account_data_dialog_delete_desc">注销不可恢复：登录态立即失效，数据将在后台清理。请输入当前密码，并勾选下方确认项。</string>
+    <string name="account_data_confirm_export">导出</string>
+    <string name="account_data_confirm_clear">清空</string>
+    <string name="account_data_confirm_delete">注销</string>
+    <string name="account_data_password_label">当前密码</string>
+    <string name="account_data_show_password">显示密码</string>
+    <string name="account_data_hide_password">隐藏密码</string>
+    <string name="account_data_confirm_no_restore">我已了解此操作不可恢复</string>
+    <string name="account_data_error_password_empty">请输入当前密码</string>
+    <string name="account_data_export_saved">导出文件已保存</string>
+    <string name="account_data_export_not_saved">导出文件已生成，但尚未保存到本机</string>
+    <string name="account_data_clear_done">已清空 %1$d 个会话，正在回到主对话</string>
+    <string name="account_data_delete_done">账号已注销，数据将在后台安全清理。感谢使用 AgentMate。</string>
+
+    <!-- 存储空间（账号与数据，与网页端同口径） -->
+    <string name="account_storage_title">存储空间</string>
+    <string name="account_storage_usage">已用 %1$s / %2$s</string>
+    <string name="account_storage_load_failed">存储用量加载失败</string>
+    <string name="account_storage_count">%1$d 件</string>
+    <string name="account_storage_cat_conversation">对话文件</string>
+    <string name="account_storage_cat_voice">语音</string>
+    <string name="account_storage_cat_knowledge_base">知识库</string>
+    <string name="account_storage_cat_avatar">头像</string>
+    <string name="account_storage_hint">对话里的图片、视频、语音与文档附件只保留 7 天，到期自动删除；也可以在这里提前清除。文件计入 500 MB 总额度，超限后将无法上传。</string>
+    <string name="account_storage_clear_action">清除对话文件与语音</string>
+    <string name="account_storage_clear_dialog_title">清除对话文件与语音</string>
+    <string name="account_storage_clear_dialog_desc">将删除对话里的图片、视频、文档附件与语音的服务端文件，此操作不可恢复；清除后对话里的文件会显示「已过期」。知识库文件与头像不在清除范围内：知识库文件请到知识库里删除，头像请在设置中更换。请输入当前密码确认。</string>
+    <string name="account_storage_clear_confirm">清除</string>
+    <string name="account_storage_clear_done">已释放 %1$s（%2$d 件文件）</string>
+    <string name="account_storage_clear_partial">已清除 %1$d 件，仍有 %2$d 件未清除，请稍后重试</string>
+    <string name="account_storage_clear_interrupted">已清除 %1$d 件，其余未完成</string>
+
+    <!-- 上传超存储额度（413/11310，确定性失败不重试）：引导去存储卡片清理 -->
+    <string name="common_go_clean_storage">去清理</string>
+    <string name="agent_avatar_quota_hint">请到「账号与数据」清理存储后重试</string>
+    <!-- 录音守卫生效期间拦截侧栏 / 横幅的跨页跳转（会弹掉录音页）的提示 -->
+    <string name="navigation_blocked_recording">正在录速记，请先在录音页确认保留或放弃</string>
+    <string name="settings_appearance">外观</string>
+    <string name="settings_dynamic_color">动态取色</string>
+    <string name="settings_dynamic_color_desc">跟随系统壁纸取色；关闭后使用 AgentMate 品牌配色</string>
+    <string name="settings_voice_section">语音</string>
+    <string name="settings_tts_voice_title">朗读音色</string>
+    <string name="settings_tts_voice_desc">消息朗读与边生成边朗读使用的声音</string>
+    <string name="settings_tts_voice_dialog_title">选择朗读音色</string>
+    <string name="settings_tts_voice_follow">跟随渠道（默认）</string>
+    <string name="settings_tts_voice_follow_desc">用服务渠道里配置的默认音色，没配置时用星遥</string>
+    <string name="settings_about">关于</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- 账号页 -->
+    <string name="profile_title">账号</string>
+    <string name="profile_change_avatar">更换头像</string>
+    <string name="profile_nickname_label">昵称</string>
+    <string name="profile_error_nickname">昵称需为 1 到 32 个字符</string>
+    <string name="profile_nickname_saved">昵称已保存</string>
+    <string name="profile_avatar_updated">头像已更新</string>
+    <string name="profile_avatar_read_failed">头像文件读取失败，请换一张试试</string>
+    <string name="profile_change_password">修改密码</string>
+    <string name="profile_devices">设备管理</string>
+    <string name="profile_logout">退出登录</string>
+
+    <!-- 修改密码 -->
+    <string name="change_password_title">修改密码</string>
+    <string name="change_password_old">旧密码</string>
+    <string name="change_password_new">新密码</string>
+    <string name="change_password_confirm">确认新密码</string>
+    <string name="change_password_submit">确认修改</string>
+
+    <!-- 设备管理 -->
+    <string name="devices_title">设备管理</string>
+    <string name="devices_empty">暂无其他登录设备</string>
+    <string name="devices_current_badge">当前设备</string>
+    <string name="devices_current_hint">本机</string>
+    <string name="devices_revoke">下线</string>
+    <string name="devices_revoke_confirm_title">设备下线</string>
+    <string name="devices_revoke_confirm_text">确定把「%1$s」下线吗？该设备需要重新登录。</string>
+
+    <!-- 服务渠道 -->
+    <string name="providers_title">服务渠道</string>
+    <string name="providers_empty">还没有服务渠道，点右下角新增一个</string>
+    <string name="providers_create">新增服务渠道</string>
+    <string name="providers_test">测试连通性</string>
+    <string name="providers_test_success">连接成功 · %1$d ms</string>
+    <string name="providers_test_failure">连接失败</string>
+    <string name="providers_key_masked">密钥：%1$s</string>
+    <string name="providers_capabilities">能力：%1$s</string>
+    <string name="providers_delete_confirm_title">删除渠道</string>
+    <string name="providers_delete_confirm_text">确定删除渠道「%1$s」吗？仍被智能体引用的渠道无法删除。</string>
+    <string name="providers_form_title_create">新增服务渠道</string>
+    <string name="providers_form_title_edit">编辑服务渠道</string>
+    <string name="providers_field_name">渠道名称</string>
+    <string name="providers_field_type">类型</string>
+    <string name="providers_field_base_url">接口地址</string>
+    <string name="providers_field_api_key">密钥</string>
+    <string name="providers_field_api_key_edit_hint">编辑时留空表示保持原密钥</string>
+    <string name="providers_field_capabilities">能力</string>
+    <string name="providers_field_models">模型列表</string>
+    <string name="providers_field_models_hint">每行一个，格式：模型ID 或 模型ID|显示名</string>
+    <string name="providers_error_name_required">请输入渠道名称</string>
+    <string name="providers_error_base_url">接口地址需以 http:// 或 https:// 开头</string>
+    <string name="providers_error_api_key">请输入渠道密钥</string>
+    <string name="providers_error_capabilities">至少选择一项能力</string>
+
+    <!-- 渠道默认音色（渠道级）：仅勾选语音合成能力时在表单出现；列表项配置了才显示 -->
+    <string name="providers_field_speech_voice">默认音色</string>
+    <string name="providers_field_speech_voice_hint">该渠道语音合成未指定音色时使用的默认声音</string>
+    <string name="providers_speech_voice_unset">不设置（用内置默认：星遥）</string>
+    <string name="providers_speech_voice_stella">星遥（女声）</string>
+    <string name="providers_speech_voice_tide">潮汐（男声）</string>
+    <string name="providers_speech_voice_line">默认音色：%1$s</string>
+
+    <!-- 音色 ID 的可读名（渠道列表与设置页共用；与契约 VoiceOption 的中文名一致） -->
+    <string name="voice_name_stella">星遥</string>
+    <string name="voice_name_tide">潮汐</string>
+
+    <!-- 渠道类型 -->
+    <string name="provider_type_openai_compatible">OpenAI 兼容</string>
+    <string name="provider_type_anthropic">Anthropic</string>
+    <string name="provider_type_gemini">Gemini</string>
+    <string name="provider_type_deepseek_tools">DeepSeek 工具接口</string>
+
+    <!-- 渠道能力 -->
+    <string name="capability_chat">对话</string>
+    <string name="capability_embedding">向量</string>
+    <string name="capability_rerank">重排序</string>
+    <string name="capability_asr">语音识别</string>
+    <string name="capability_tts">语音合成</string>
+    <string name="capability_search">联网搜索</string>
+    <string name="capability_fetch">网页抓取</string>
+    <string name="capability_ocr">文字识别</string>
+    <string name="capability_image_generation">图片生成</string>
+    <string name="capability_video_generation">视频生成</string>
+
+    <!-- 记忆（设置页入口与记忆页，N15） -->
+    <string name="settings_memory">记忆</string>
+    <string name="memory_entry">记忆</string>
+    <string name="memory_title">记忆</string>
+    <string name="memory_master_switch">记忆总开关</string>
+    <string name="memory_disabled_banner">记忆已关闭，助手不会使用也不会记录</string>
+    <string name="memory_menu">更多操作</string>
+    <string name="memory_export">导出</string>
+    <string name="memory_export_share_title">导出记忆</string>
+    <string name="memory_clear_all">全部清空</string>
+    <string name="memory_clear_confirm_title">清空全部记忆？</string>
+    <string name="memory_clear_confirm_text">将删除全部记忆（含已禁用与已归档的），此操作不可恢复。</string>
+    <string name="memory_cleared_toast">已清空 %1$d 条记忆</string>
+    <string name="memory_updated_toast">记忆已更新</string>
+    <string name="memory_type_all">全部</string>
+    <string name="memory_type_profile">画像</string>
+    <string name="memory_type_preference">偏好</string>
+    <string name="memory_type_ongoing">进行中的事</string>
+    <string name="memory_type_event">事件</string>
+    <string name="memory_status_all">全部状态</string>
+    <string name="memory_status_active">生效中</string>
+    <string name="memory_status_disabled">已禁用</string>
+    <string name="memory_status_archived">已归档</string>
+    <string name="memory_search_hint">搜索记忆内容</string>
+    <string name="memory_search_clear">清除搜索</string>
+    <string name="memory_empty">还没有记忆</string>
+    <string name="memory_empty_filtered">当前筛选条件下没有记忆</string>
+    <string name="memory_empty_hint">对话中助手会记住关于你的长期信息，随时可以在这里查看、修改或删除</string>
+    <string name="memory_pinned_badge">已置顶</string>
+    <string name="memory_sensitive_badge">敏感</string>
+    <string name="memory_updated_at">更新于 %1$s</string>
+    <string name="memory_actions">记忆操作</string>
+    <string name="memory_pin">置顶</string>
+    <string name="memory_unpin">取消置顶</string>
+    <string name="memory_disable">禁用</string>
+    <string name="memory_enable">启用</string>
+    <string name="memory_delete_confirm_title">删除这条记忆？</string>
+    <string name="memory_delete_confirm_text">这条记忆将被删除，此操作不可恢复。</string>
+    <string name="memory_edit_title">编辑记忆</string>
+    <string name="memory_content_hint">一句话描述，例如：回答先给结论，再给细节</string>
+    <string name="memory_field_type">类型</string>
+    <string name="memory_field_status">状态</string>
+    <string name="memory_field_created">创建时间</string>
+    <string name="memory_field_last_used">最近使用</string>
+    <string name="memory_source_title">来源</string>
+    <string name="memory_source_manual">手动添加，没有来源会话</string>
+    <string name="memory_source_deleted">来源会话已删除</string>
+    <string name="memory_source_from">来自会话「%1$s」</string>
+    <string name="memory_source_open_conversation">去会话查看</string>
+
+    <!-- 用户画像与记忆池（T1） -->
+    <string name="memory_profile_title">用户画像</string>
+    <string name="memory_profile_empty">还没有用户画像，点击「重新生成」让助手归纳一份</string>
+    <string name="memory_profile_regenerate">重新生成</string>
+    <string name="memory_profile_edit_title">编辑用户画像</string>
+    <string name="memory_profile_content_hint">Markdown 画像，≤ 4000 字</string>
+    <string name="memory_profile_updated_toast">画像已更新</string>
+    <string name="memory_profile_force_confirm_title">覆盖手动修改的画像？</string>
+    <string name="memory_profile_force_confirm_text">画像已被你手动修改过，重新生成会覆盖你的修改。</string>
+    <string name="memory_profile_force_confirm_confirm">强制覆盖</string>
+    <string name="memory_pool_label">记忆池</string>
+    <string name="memory_pool_global">全局记忆</string>
+
+    <!-- 对话页：会话级记忆开关 -->
+    <string name="chat_settings_entry">对话设置</string>
+    <string name="chat_settings_title">对话设置</string>
+    <string name="chat_memory_toggle_title">在本对话中使用记忆</string>
+    <string name="chat_memory_toggle_hint">关闭后这个对话不会把你说过的话记下来，回答时也不会使用记忆。</string>
+    <string name="chat_memory_on_toast">本对话已开始使用记忆</string>
+    <string name="chat_memory_off_toast">本对话将不再使用记忆，也不会记录新的内容</string>
+
+    <!-- 语音输入（G3）：按住说话转文字 -->
+    <string name="chat_voice_recording_hint">松开识别；点一下开始、再点一下结束</string>
+    <string name="chat_voice_recognizing">正在识别…</string>
+    <string name="chat_voice_failed">语音识别失败</string>
+    <string name="chat_voice_max_duration">已到最长录音时间，自动结束</string>
+    <string name="chat_voice_permission_rationale">语音输入需要使用麦克风；录音只用于转写成文字。</string>
+    <string name="chat_voice_permission_grant">授予麦克风权限</string>
+    <string name="chat_voice_open_settings">去系统设置开启</string>
+
+    <!-- 朗读（G4/N6 前半）：消息级朗读、边生成边朗读 -->
+    <string name="chat_action_speak">朗读</string>
+    <string name="chat_speech_ongoing">正在朗读 第 %1$d 句</string>
+    <string name="chat_speech_paused">朗读已暂停</string>
+    <string name="chat_speech_pause">暂停朗读</string>
+    <string name="chat_speech_resume">继续朗读</string>
+    <string name="chat_speech_stop">停止朗读</string>
+    <string name="chat_speech_auto_read">边生成边朗读</string>
+    <string name="chat_speech_empty">这段内容没有适合朗读的文字</string>
+    <string name="chat_speech_failed">朗读暂时不可用，请稍后再试</string>
+
+    <!-- 语音通话（G5/N6 通话部分）：全屏轮替通话 -->
+    <string name="chat_action_call">语音通话</string>
+    <string name="call_permission_rationale">语音通话需要使用麦克风；录音只用于转写成文字。</string>
+    <string name="call_listening">聆听中…</string>
+    <string name="call_recognizing">正在识别…</string>
+    <string name="call_thinking">思考中…</string>
+    <string name="call_speaking">正在播报 · 点击屏幕打断</string>
+    <string name="call_ended">通话已结束</string>
+    <string name="call_headphone_hint">外放时请佩戴耳机，以免助手的声音被当成你的发言</string>
+    <string name="call_mute">静音</string>
+    <string name="call_unmute">取消静音</string>
+    <string name="call_speaker">扬声器</string>
+    <string name="call_earpiece">听筒</string>
+    <string name="call_end">结束通话</string>
+    <string name="call_error_transcribe">没听清这句话，请再试一次</string>
+    <string name="call_error_send">发送失败，请重试</string>
+    <string name="call_error_speak">朗读出了问题，请重试</string>
+    <string name="call_error_mic">麦克风没有响应，请检查后重试</string>
+    <string name="call_hint_noisy">环境声音持续较大，周围较吵时请把麦克风灵敏度调低</string>
+    <string name="call_hint_empty">连续两次没有听清：周围较吵时把灵敏度调低，声音较小时调高</string>
+    <string name="call_sensitivity_label">麦克风灵敏度</string>
+    <string name="call_sensitivity_high">高</string>
+    <string name="call_sensitivity_medium">中</string>
+    <string name="call_sensitivity_low">低</string>
+    <string name="call_interrupt">打断播报</string>
+    <string name="call_auto_ended">连续多次失败，通话已结束</string>
+    <string name="call_ended_background">切到后台，通话已结束</string>
+    <string name="call_retry_last">重试上一句</string>
+    <string name="call_subtitle_you">你</string>
+    <string name="call_subtitle_agent">助手</string>
+
+    <!-- 口述速记（V1–V3）：列表、录音、详情 -->
+    <string name="voicenote_entry">口述速记</string>
+    <string name="voicenote_title">速记</string>
+    <string name="voicenote_search_hint">搜索速记</string>
+    <string name="voicenote_empty">还没有速记，点右下角录一段吧</string>
+    <string name="voicenote_empty_search">没有匹配的速记</string>
+    <string name="voicenote_loading_more">正在加载…</string>
+    <string name="voicenote_status_transcribing">转写中</string>
+    <string name="voicenote_status_ready">已就绪</string>
+    <string name="voicenote_status_failed">转写失败</string>
+    <string name="voicenote_refine_ongoing">整理中</string>
+    <string name="voicenote_refine_failed">整理失败</string>
+    <string name="voicenote_duration_label">时长 %1$s</string>
+    <string name="voicenote_created_at">录制于 %1$s</string>
+    <string name="voicenote_created_at_long">录制于 %1$s</string>
+    <string name="voicenote_created_at_text">创建于 %1$s</string>
+    <!-- 文字速记（契约 POST /voice-notes/from-text）：来源徽标与写文字速记弹层 -->
+    <string name="voicenote_source_badge">文字</string>
+    <string name="voicenote_text_open">写文字速记</string>
+    <string name="voicenote_text_description">直接把一段文字存成速记，创建即就绪。</string>
+    <string name="voicenote_text_title_placeholder">默认取当天日期加序号</string>
+    <string name="voicenote_text_text_label">正文</string>
+    <string name="voicenote_text_text_placeholder">粘贴或输入速记正文…</string>
+    <string name="voicenote_text_error_required">正文不能为空</string>
+    <string name="voicenote_text_error_too_long">正文最多 4000 字</string>
+    <string name="voicenote_text_submit">保存</string>
+    <string name="voicenote_text_created_toast">文字速记已创建</string>
+
+    <!-- 录音页 -->
+    <string name="voicenote_record_title">录速记</string>
+    <string name="voicenote_record_start">开始录音</string>
+    <string name="voicenote_record_stop">停止录音</string>
+    <string name="voicenote_record_ready_hint">点击开始口述，说完点停止；超过 2 分钟会自动在停顿处分段</string>
+    <string name="voicenote_record_hint">正在录音，说完点停止；超过 2 分钟会自动在停顿处分段</string>
+    <string name="voicenote_record_segment_count">已自动分段 %1$d 段</string>
+    <string name="voicenote_record_auto_cut">已自动切段（第 %1$d 段）</string>
+    <string name="voicenote_record_max_segments">已达最大段数，录音自动结束</string>
+    <string name="voicenote_record_permission_rationale">录口述速记需要使用麦克风；录音只会上传到你的账号用于转写。</string>
+    <string name="voicenote_record_grant">授予麦克风权限</string>
+    <string name="voicenote_record_open_settings">去系统设置开启</string>
+    <string name="voicenote_uploading">正在上传 %1$d/%2$d 段…</string>
+    <string name="voicenote_upload_failed">上传失败：%1$s</string>
+    <string name="voicenote_record_kept">录音已保留（%1$d 段 · %2$s），可以直接重试</string>
+    <string name="voicenote_upload_retry">重试上传</string>
+    <string name="voicenote_record_leave_confirm_title">离开录音页</string>
+    <string name="voicenote_record_leave_recording_text">正在录音，离开后这段录音会被丢弃。</string>
+    <string name="voicenote_record_leave_uploading_text">正在上传，离开后这段录音会丢失。</string>
+    <string name="voicenote_record_leave_failed_text">这段录音还没有上传成功，离开后会被丢弃。</string>
+    <string name="voicenote_record_leave_confirm">仍要离开</string>
+    <string name="voicenote_record_empty">这次没有录到声音，请检查麦克风后再试。</string>
+    <string name="voicenote_record_permanently_denied">麦克风权限已被拒绝，请在系统设置里手动开启后返回。</string>
+    <string name="voicenote_error_network">网络连接不可用，请检查网络后重试</string>
+    <string name="voicenote_error_generic">请求失败，请稍后再试</string>
+
+    <!-- 详情页 -->
+    <string name="voicenote_detail_audio_section">回听录音</string>
+    <string name="voicenote_segment_label">第 %1$d 段</string>
+    <string name="voicenote_detail_play">播放第 %1$d 段</string>
+    <string name="voicenote_detail_pause">暂停第 %1$d 段</string>
+    <string name="voicenote_detail_resume">继续播放第 %1$d 段</string>
+    <string name="voicenote_detail_playing">播放中</string>
+    <string name="voicenote_detail_paused">已暂停</string>
+    <string name="voicenote_play_unavailable">回听暂时不可用，请稍后再试。</string>
+    <string name="voicenote_detail_audio_failed">该段回听不可用</string>
+    <string name="voicenote_audio_expired">录音已过期（语音只保留 7 天）</string>
+    <string name="voicenote_detail_transcribing_hint">转写进行中，全文就绪后会显示在这里</string>
+    <string name="voicenote_detail_full_text">转写全文</string>
+    <string name="voicenote_detail_copy">复制全文</string>
+    <string name="voicenote_retry_action">重试转写</string>
+    <string name="voicenote_refine_action">交给助手整理</string>
+    <string name="voicenote_refine_dialog_title">交给助手整理</string>
+    <string name="voicenote_refine_dialog_hint">告诉助手怎么整理这条速记（可选，留空按默认要求润色）</string>
+    <string name="voicenote_refine_instruction_hint">例如：总结成三句话要点</string>
+    <string name="voicenote_refine_submit">提交</string>
+    <string name="voicenote_refine_result">整理结果</string>
+    <string name="voicenote_refine_instruction_label">整理要求：%1$s</string>
+    <string name="voicenote_refine_retry">重试整理</string>
+    <string name="voicenote_edit_title">编辑标题与标签</string>
+    <string name="voicenote_field_title">标题</string>
+    <string name="voicenote_field_tags">标签（逗号分隔，最多 20 个）</string>
+    <string name="voicenote_delete_confirm_title">删除速记</string>
+    <string name="voicenote_delete_confirm_text">确定删除「%1$s」吗？录音与文字都会被删除。</string>
+
+    <!-- 待办页（H5）：列表过滤、一句话解析、行内操作与新建/编辑表单 -->
+    <string name="todo_title">待办</string>
+    <string name="todo_filter_pending">未完成</string>
+    <string name="todo_filter_done">已完成</string>
+    <string name="todo_parse_hint">一句话创建待办，如「明天下午三点提醒我交报告」</string>
+    <string name="todo_parse_submit">帮我填好</string>
+    <string name="todo_parse_empty">请先输入一句话描述</string>
+    <string name="todo_parse_manual">手动填写</string>
+    <string name="todo_empty_pending">还没有待办，点右上角新建或试试一句话创建</string>
+    <string name="todo_empty_done">还没有已完成的待办</string>
+    <string name="todo_load_more">加载更多</string>
+    <string name="todo_loading_more">正在加载…</string>
+    <string name="todo_overdue_badge">已过期</string>
+    <string name="todo_repeat_badge">重复</string>
+    <string name="cd_todo_create">新建待办</string>
+    <string name="cd_todo_complete">标记完成</string>
+    <string name="cd_todo_reopen">重新打开</string>
+    <string name="cd_todo_menu">待办操作</string>
+    <string name="todo_delete_confirm_title">删除待办</string>
+    <string name="todo_delete_confirm_text">确定删除「%1$s」吗？</string>
+    <string name="todo_form_create_title">新建待办</string>
+    <string name="todo_form_edit_title">编辑待办</string>
+    <string name="todo_field_title">标题</string>
+    <string name="todo_field_notes">备注</string>
+    <string name="todo_field_due">截止时间</string>
+    <string name="todo_field_remind">提醒时间</string>
+    <string name="todo_field_repeat">重复</string>
+    <string name="todo_repeat_none">不重复</string>
+    <string name="todo_repeat_daily">每天</string>
+    <string name="todo_repeat_weekly">每周</string>
+    <string name="todo_repeat_monthly">每月</string>
+    <string name="todo_repeat_yearly">每年</string>
+    <string name="todo_repeat_interval">间隔</string>
+    <string name="todo_repeat_end_none">不结束</string>
+    <string name="todo_repeat_end_until">到某天为止</string>
+    <string name="todo_repeat_end_count">按次数结束</string>
+    <string name="todo_repeat_until">重复到</string>
+    <string name="todo_repeat_count">总次数</string>
+    <string name="todo_error_title_required">请输入标题</string>
+    <string name="todo_error_remind_after_due">提醒时间不能晚于截止时间</string>
+    <string name="todo_error_repeat_without_remind">没有提醒时间时不能设置重复规则</string>
+    <string name="todo_error_interval_invalid">间隔必须是 1–12 的整数</string>
+    <string name="todo_error_count_invalid">总次数必须是 1–365 的整数</string>
+    <string name="todo_error_until_required">请选择重复的结束时间</string>
+
+    <!-- 记账页（P1–P4）：快速记账、流水、统计与预算；金额输入输出是元的两位小数文本 -->
+    <string name="finance_title">记账</string>
+    <string name="finance_parse_hint">一句话记账，如「午饭 35」</string>
+    <string name="finance_parse_submit">帮我填好</string>
+    <string name="finance_parse_empty">请先输入一句话描述</string>
+    <string name="finance_parse_manual">手动填写</string>
+    <string name="finance_quick_amount">金额（元）</string>
+    <string name="finance_direction_expense">支出</string>
+    <string name="finance_direction_income">收入</string>
+    <string name="finance_occurred">发生时间</string>
+    <string name="finance_occurred_now">留空按现在</string>
+    <string name="finance_note">备注</string>
+    <string name="finance_add">记一笔</string>
+    <string name="finance_cat_food">餐饮</string>
+    <string name="finance_cat_transport">交通</string>
+    <string name="finance_cat_shopping">购物</string>
+    <string name="finance_cat_housing">居住</string>
+    <string name="finance_cat_entertainment">娱乐</string>
+    <string name="finance_cat_medical">医疗</string>
+    <string name="finance_cat_education">教育</string>
+    <string name="finance_cat_social">人情</string>
+    <string name="finance_cat_salary">工资</string>
+    <string name="finance_cat_bonus">奖金</string>
+    <string name="finance_cat_investment">理财</string>
+    <string name="finance_cat_other">其他</string>
+    <string name="finance_error_amount_required">请输入金额</string>
+    <string name="finance_error_amount_invalid">金额格式不正确（最多两位小数）</string>
+    <string name="finance_error_amount_too_large">金额超出单笔上限</string>
+    <string name="finance_error_note_too_long">备注最长 500 字</string>
+    <string name="finance_prev_month">上个月</string>
+    <string name="finance_next_month">下个月</string>
+    <string name="finance_month_format">%1$d年%2$d月</string>
+    <string name="finance_sum_expense">支出合计 %1$s 元</string>
+    <string name="finance_sum_income">收入合计 %1$s 元</string>
+    <string name="finance_day_format">%1$d月%2$d日</string>
+    <string name="finance_amount_yuan">%1$s 元</string>
+    <string name="finance_load_more">加载更多</string>
+    <string name="finance_loading_more">正在加载…</string>
+    <string name="finance_empty_flow">这个月还没有流水</string>
+    <string name="finance_stats_title">统计与预算</string>
+    <string name="finance_stats_expense">支出 %1$s 元</string>
+    <string name="finance_stats_income">收入 %1$s 元</string>
+    <string name="finance_stats_balance">结余 %1$s 元</string>
+    <string name="finance_budget_title">预算</string>
+    <string name="finance_budget_add">新建预算</string>
+    <string name="finance_budget_empty">还没有预算</string>
+    <string name="finance_budget_overall">总预算</string>
+    <string name="finance_budget_line">已用 %1$s 元 / 额度 %2$s 元，剩余 %3$s 元</string>
+    <string name="finance_budget_over">已超出</string>
+    <string name="finance_budget_disabled">已停用</string>
+    <string name="finance_budget_edit">修改预算</string>
+    <string name="finance_budget_scope_fixed">范围：%1$s（创建后不可改）</string>
+    <string name="finance_budget_limit_input">额度（元）</string>
+    <string name="finance_budget_enabled">启用</string>
+    <string name="finance_budget_delete_confirm_title">删除预算</string>
+    <string name="finance_budget_delete_confirm_text">确定删除这个预算吗？</string>
+    <string name="finance_edit_title">修改流水</string>
+    <string name="finance_delete_confirm_title">删除流水</string>
+    <string name="finance_delete_confirm_text">确定删除这一笔吗？</string>
+    <string name="cd_finance_delete">删除</string>
+
+    <!-- 时间选择字段（待办表单与记账表单共用） -->
+    <string name="field_datetime_clear">清除时间</string>
+    <string name="field_datetime_pick">选择时间</string>
+    <string name="field_datetime_pick_time">选择时间</string>
+
+    <!-- 自动化（N16）：文案沿用网站端 automations.* 的说法 -->
+    <string name="automations_title">自动化</string>
+    <string name="automations_subtitle">定时任务或外部触发，让智能体到点替你做事。</string>
+    <string name="cd_automation_create">新建自动化</string>
+    <string name="automations_empty">还没有自动化</string>
+    <string name="automations_empty_hint">用一句话起草一个定时任务，让智能体到点替你做事。</string>
+    <string name="automations_load_more">加载更多</string>
+    <string name="automations_loading_more">正在加载…</string>
+    <string name="automations_trigger_line">触发器：%1$s%2$s</string>
+    <string name="automations_beijing_time_note">（北京时间）</string>
+    <string name="automations_trigger_webhook">外部触发</string>
+    <!-- 一次性触发（once）：列表卡片与新建表单 -->
+    <string name="automations_trigger_once">一次性：%1$s</string>
+    <string name="automations_trigger_once_missing">一次性（未设置时间）</string>
+    <string name="automations_once_only_note">（只运行一次）</string>
+    <string name="automations_once_finished_badge">已运行 · 已停用</string>
+    <string name="automations_from_conversation_badge">来自对话</string>
+    <string name="automations_field_trigger_type">触发方式</string>
+    <string name="automations_trigger_type_schedule">定时</string>
+    <string name="automations_trigger_type_once">只跑一次</string>
+    <string name="automations_once_field_label">运行时间</string>
+    <string name="automations_trigger_once_hint">到点只运行一次，跑完自动停用；要再跑请改一个未来的时间保存。</string>
+    <string name="automations_error_once_required">只跑一次需要选择运行时间</string>
+    <string name="automations_error_once_invalid">运行时间不合法，请重新选择</string>
+    <string name="automations_error_once_past">运行时间必须晚于当前时刻</string>
+    <!-- 「结果回到对话」开关（对话里创建的自动化，运行记录抽屉内切换即 PATCH） -->
+    <string name="automations_deliver_title">结果回到对话</string>
+    <string name="automations_deliver_hint">打开后，每次运行的结果会发回到创建它的对话里。</string>
+    <string name="automations_deliver_target_prefix">发回到：</string>
+    <string name="automations_deliver_target_main">主对话</string>
+    <string name="automations_deliver_target_conversation">会话</string>
+    <string name="automations_deliver_on_toast">已打开「结果回到对话」</string>
+    <string name="automations_deliver_off_toast">已关闭「结果回到对话」</string>
+    <string name="automations_next_run_line">下次运行 %1$s（本机时区）</string>
+    <string name="automations_agent_line">智能体：%1$s</string>
+    <string name="automations_unknown_agent">未知智能体</string>
+    <string name="automations_last_run_line">最近一次运行 %1$s</string>
+    <string name="automations_never_run">从未运行</string>
+    <string name="cd_automation_menu">更多操作</string>
+    <string name="automations_menu_run">立即运行</string>
+    <string name="automations_menu_runs">运行记录</string>
+    <string name="cd_automation_switch">启用「%1$s」</string>
+
+    <string name="automations_status_queued">排队中</string>
+    <string name="automations_status_running">运行中</string>
+    <string name="automations_status_success">成功</string>
+    <string name="automations_status_failed">失败</string>
+    <string name="automations_status_timeout">超时</string>
+    <string name="automations_status_skipped">已跳过</string>
+    <string name="automations_run_trigger_schedule">定时触发</string>
+    <string name="automations_run_trigger_webhook">Webhook 触发</string>
+    <string name="automations_run_trigger_manual">手动运行</string>
+    <string name="automations_cron_every_minute">每分钟</string>
+    <string name="automations_cron_every_minutes">每 %1$d 分钟</string>
+    <string name="automations_cron_every_hour">每小时</string>
+    <string name="automations_cron_every_hours">每 %1$d 小时</string>
+    <string name="automations_cron_daily">每天 %1$s</string>
+    <string name="automations_cron_weekdays">工作日 %1$s</string>
+    <string name="automations_cron_weekly">每周%1$s %2$s</string>
+    <string name="automations_cron_weekly_multi">每周%1$s %2$s</string>
+    <string name="automations_cron_monthly">每月 %1$d 日 %2$s</string>
+    <string name="automations_cron_weekday_0">日</string>
+    <string name="automations_cron_weekday_1">一</string>
+    <string name="automations_cron_weekday_2">二</string>
+    <string name="automations_cron_weekday_3">三</string>
+    <string name="automations_cron_weekday_4">四</string>
+    <string name="automations_cron_weekday_5">五</string>
+    <string name="automations_cron_weekday_6">六</string>
+    <string name="automations_cron_weekday_join">、</string>
+    <string name="automations_enabled_toast">自动化已启用</string>
+    <string name="automations_disabled_toast">自动化已停用</string>
+    <string name="automations_created_toast">自动化已创建</string>
+    <string name="automations_deleted_toast">自动化已删除</string>
+    <string name="automations_run_queued_toast">已开始运行，结果稍后出现在运行记录里</string>
+    <string name="automations_delete_confirm_title">删除这个自动化？</string>
+    <string name="automations_delete_confirm_text">「%1$s」及其全部运行记录将被删除，此操作不可恢复。</string>
+    <string name="automations_form_create_title">新建自动化</string>
+    <string name="automations_form_description">名称与运行提示词必填；定时触发按北京时间解释。</string>
+    <string name="automations_field_name">名称</string>
+    <string name="automations_field_name_placeholder">例如：每天邮件摘要</string>
+    <string name="automations_field_agent">智能体</string>
+    <string name="automations_field_agent_placeholder">选择运行时使用的智能体</string>
+    <string name="automations_field_agent_empty">暂无可选的自建智能体</string>
+    <string name="automations_field_schedule">定时（自然语言或 5 段 cron）</string>
+    <string name="automations_field_schedule_placeholder">例如：每天早上 9 点</string>
+    <string name="automations_schedule_check">检查</string>
+    <string name="automations_schedule_parsed_line">解析结果：%1$s%2$s</string>
+    <string name="automations_error_schedule_invalid">表达式不合法或永远不会触发，请调整后再保存</string>
+    <string name="automations_parse_no_schedule">解析不出定时，请换个说法或直接输入 5 段 cron</string>
+    <string name="automations_parse_failed">暂时无法解析，请换个说法或手动填写</string>
+    <string name="automations_field_prompt">运行提示词</string>
+    <string name="automations_field_prompt_placeholder">每次运行时发给智能体的提示词</string>
+    <string name="automations_form_enabled">启用</string>
+    <string name="automations_action_fixed_note">动作固定为「运行后通知」。</string>
+    <string name="automations_error_name_required">请输入名称</string>
+    <string name="automations_error_name_too_long">名称最多 64 个字符</string>
+    <string name="automations_error_agent_required">请选择智能体</string>
+    <string name="automations_error_prompt_required">请输入运行提示词</string>
+    <string name="automations_error_prompt_too_long">运行提示词最多 8000 个字符</string>
+    <string name="automations_error_schedule_required">请输入定时</string>
+    <string name="automations_error_schedule_unresolved">点「检查」解析定时，或直接输入 5 段 cron 表达式</string>
+    <string name="automations_runs_title">运行记录</string>
+    <string name="automations_runs_of">「%1$s」</string>
+    <string name="automations_runs_empty">还没有运行记录</string>
+    <string name="automations_runs_load_more">加载更多</string>
+    <string name="automations_duration_not_started">排队中</string>
+    <string name="automations_duration_ms">%1$d 毫秒</string>
+    <string name="automations_duration_sec">%1$d 秒</string>
+    <string name="automations_duration_min_sec">%1$d 分 %2$d 秒</string>
+    <string name="automations_run_error_line">失败原因：%1$s</string>
+    <string name="automations_run_output_label">输出</string>
+
+    <!-- 知识库（设置页入口与知识库三页，N14） -->
+    <string name="settings_knowledge">知识库</string>
+    <string name="knowledge_entry">知识库</string>
+    <string name="knowledge_title">知识库</string>
+    <string name="knowledge_cd_create">新建知识库</string>
+    <string name="knowledge_create_title">新建知识库</string>
+    <string name="knowledge_create_description">文档上传后自动解析、分块并向量化。</string>
+    <string name="knowledge_field_name">名称</string>
+    <string name="knowledge_name_placeholder">例如：产品手册</string>
+    <string name="knowledge_field_description">描述</string>
+    <string name="knowledge_description_placeholder">一句话说明这个库里放了什么（可选）</string>
+    <string name="knowledge_visibility">可见范围</string>
+    <string name="knowledge_visibility_private">私有</string>
+    <string name="knowledge_visibility_shared">共享</string>
+    <string name="knowledge_visibility_shared_hint">实例内所有用户都能检索这个库（只读），只有你能修改与删除。</string>
+    <string name="knowledge_create_submit">创建</string>
+    <string name="knowledge_created_toast">知识库已创建</string>
+    <string name="knowledge_deleted_toast">知识库已删除</string>
+    <string name="knowledge_error_name_required">请输入名称</string>
+    <string name="knowledge_error_name_too_long">名称最多 128 个字符</string>
+    <string name="knowledge_error_description_too_long">描述最多 2000 个字符</string>
+    <string name="knowledge_empty">还没有知识库</string>
+    <string name="knowledge_empty_hint">上传 PDF、Word、网页等文档，智能体就能在回答时引用其中的内容。</string>
+    <string name="knowledge_load_more">加载更多</string>
+    <string name="knowledge_loading_more">加载中…</string>
+    <string name="knowledge_card_stats">文档 %1$d 篇 · 分块 %2$d 条</string>
+    <string name="knowledge_card_processing">%1$d 篇处理中</string>
+    <string name="knowledge_badge_shared">共享</string>
+    <string name="knowledge_badge_owner">我的</string>
+    <string name="knowledge_delete_confirm_title">删除这个知识库？</string>
+    <string name="knowledge_delete_confirm_text">「%1$s」及其全部文档、分块将被删除，此操作不可恢复。</string>
+    <string name="knowledge_delete_blocked_text">有 %1$d 个智能体正在使用这个知识库，删除前需要先取消挂载。</string>
+    <string name="knowledge_delete_cascade">取消挂载并删除</string>
+    <string name="knowledge_docs_total">共 %1$d 篇</string>
+    <string name="knowledge_docs_empty">还没有文档</string>
+    <string name="knowledge_docs_empty_hint">上传文件，处理完成后即可被检索。</string>
+    <string name="knowledge_cd_upload">上传文档</string>
+    <string name="knowledge_uploading">正在上传…</string>
+    <string name="knowledge_uploaded_toast">文档已加入，处理中</string>
+    <string name="knowledge_error_file_type">不支持这种文件类型，请选择 PDF、Word、Excel、PPT、TXT、Markdown、HTML 或 CSV</string>
+    <string name="knowledge_error_file_too_large">文件超过 20 MB，请压缩后再上传</string>
+    <string name="knowledge_error_file_read">无法读取所选文件，请重试</string>
+    <string name="knowledge_status_pending">排队中</string>
+    <string name="knowledge_status_processing">处理中</string>
+    <string name="knowledge_status_ready">已就绪</string>
+    <string name="knowledge_status_failed">失败</string>
+    <string name="knowledge_stage_parse">解析中</string>
+    <string name="knowledge_stage_ocr">识别中</string>
+    <string name="knowledge_stage_chunk">切块中</string>
+    <string name="knowledge_stage_embed">向量化中</string>
+    <string name="knowledge_stage_index">入库中</string>
+    <string name="knowledge_failed_reason">失败原因：%1$s</string>
+    <string name="knowledge_doc_delete_confirm_title">删除这个文档？</string>
+    <string name="knowledge_doc_delete_confirm_text">「%1$s」及其全部分块将被删除，此操作不可恢复。</string>
+    <string name="knowledge_doc_deleted_toast">文档已删除</string>
+    <string name="knowledge_doc_detail_title">文档详情</string>
+    <string name="knowledge_doc_field_size">大小</string>
+    <string name="knowledge_doc_field_type">类型</string>
+    <string name="knowledge_doc_field_pages">页数</string>
+    <string name="knowledge_doc_field_chunks">分块</string>
+    <string name="knowledge_doc_field_tokens">Token</string>
+    <string name="knowledge_doc_field_chars">字符</string>
+    <string name="knowledge_doc_field_created">上传时间</string>
+    <string name="knowledge_doc_field_updated">更新时间</string>
+    <string name="knowledge_doc_field_source_url">来源链接</string>
+    <string name="knowledge_doc_ocr_badge">OCR</string>
+    <string name="knowledge_chunks_title">分块预览</string>
+    <string name="knowledge_chunks_count">共 %1$d 块</string>
+    <string name="knowledge_chunks_empty">还没有分块，可能尚未处理完成。</string>
+    <string name="knowledge_chunk_index">第 %1$d 块</string>
+    <string name="knowledge_chunk_tokens">%1$d tokens</string>
+    <string name="knowledge_chunk_page">第 %1$d 页</string>
+    <string name="knowledge_chunks_load_more">加载更多分块</string>
+    <string name="knowledge_kind_pdf">PDF</string>
+    <string name="knowledge_kind_docx">Word</string>
+    <string name="knowledge_kind_xlsx">Excel</string>
+    <string name="knowledge_kind_pptx">PPT</string>
+    <string name="knowledge_kind_txt">TXT</string>
+    <string name="knowledge_kind_md">Markdown</string>
+    <string name="knowledge_kind_html">HTML</string>
+    <string name="knowledge_kind_csv">CSV</string>
+    <string name="knowledge_kind_url">网页</string>
+
+    <!-- 通知（N7）：渠道、通知中心、应用内横幅、权限与精确闹钟引导 -->
+    <string name="notif_channel_reminders">提醒</string>
+    <string name="notif_channel_reminders_desc">待办到点提醒与错过的提醒补发</string>
+    <string name="notif_channel_messages">消息</string>
+    <string name="notif_channel_messages_desc">助手主动发来的消息（自动化结果、子 agent 汇报）</string>
+    <string name="notif_channel_general">通用</string>
+    <string name="notif_channel_general_desc">预算告警与系统消息</string>
+    <string name="notif_entry">通知</string>
+    <string name="notif_entry_unread">有 %1$d 条未读通知</string>
+    <string name="notifications_title">通知中心</string>
+    <string name="notifications_mark_all">全部已读</string>
+    <string name="notifications_all_read_toast">全部通知已标记为已读</string>
+    <string name="notifications_total">共 %1$d 条</string>
+    <string name="notifications_load_more">加载更多</string>
+    <string name="notifications_unread_label">未读</string>
+    <string name="notifications_empty_action">去新建待办</string>
+    <string name="notif_banner_view">查看</string>
+    <string name="notif_banner_dismiss">关闭</string>
+    <string name="notif_reminder_title">提醒：%1$s</string>
+    <string name="notif_permission_guide">通知权限未开启，无法弹出到点提醒。点这里去系统设置开启。</string>
+    <string name="notif_permission_action">去开启</string>
+    <string name="notif_exact_alarm_guide">未授予精确闹钟权限，提醒可能延迟几分钟。点这里去「闹钟和提醒」设置。</string>
+    <string name="notif_exact_alarm_action">去设置</string>
+
+    <!-- 收件箱：通知中心的分类页签、状态筛选与动作（与网站同一套说法） -->
+    <string name="inbox_archive_processed">归档已处理项</string>
+    <string name="inbox_tab_all">全部（%1$d）</string>
+    <string name="inbox_tab_reminder">提醒（%1$d）</string>
+    <string name="inbox_tab_confirm">待确认（%1$d）</string>
+    <string name="inbox_tab_automation">自动化（%1$d）</string>
+    <string name="inbox_tab_feed">动态（%1$d）</string>
+    <string name="inbox_kind_reminder">提醒</string>
+    <string name="inbox_kind_confirm">待确认</string>
+    <string name="inbox_kind_automation">自动化</string>
+    <string name="inbox_kind_feed">动态</string>
+    <string name="inbox_kind_notice">通知</string>
+    <string name="inbox_state_open">待处理</string>
+    <string name="inbox_state_resolved">已处理</string>
+    <string name="inbox_state_archived">已归档</string>
+    <string name="inbox_resolution_done">已完成</string>
+    <string name="inbox_resolution_dismissed">已忽略</string>
+    <string name="inbox_resolution_approved">已批准</string>
+    <string name="inbox_resolution_rejected">已驳回</string>
+    <string name="inbox_resolution_expired">已过期</string>
+    <string name="inbox_action_complete">完成</string>
+    <string name="inbox_action_snooze_1h">推迟 1 小时</string>
+    <string name="inbox_menu_archive">归档</string>
+    <string name="inbox_menu_restore">移回</string>
+    <string name="inbox_completed_toast">已完成</string>
+    <string name="inbox_snoozed_toast">已推迟 1 小时</string>
+    <string name="inbox_archived_item_toast">已归档</string>
+    <string name="inbox_restored_toast">已移回收件箱</string>
+    <string name="inbox_archived_toast">已归档 %1$d 条</string>
+    <string name="inbox_confirm_offline_hint">这条确认已过期，请回到对话里重新发起</string>
+    <string name="inbox_empty_open_title">收件箱都处理完了</string>
+    <string name="inbox_empty_open_body">新的提醒、待确认与自动化结果会出现在这里。</string>
+    <string name="inbox_empty_resolved_title">没有已处理的条目</string>
+    <string name="inbox_empty_resolved_body">处理过的提醒与通知会先留在这里，随时可归档。</string>
+    <string name="inbox_empty_archived_title">归档是空的</string>
+    <string name="inbox_empty_archived_body">归档的条目从收件箱里收起，需要时可以移回。</string>
+
+    <!-- 会议纪要（速记详情） -->
+    <string name="voicenote_minutes_title">会议纪要</string>
+    <string name="voicenote_minutes_empty_hint">根据转写文字生成一篇会议纪要：标题、摘要、讨论要点、决议与待办事项。</string>
+    <string name="voicenote_minutes_generate">生成会议纪要</string>
+    <string name="voicenote_minutes_generating">正在生成纪要…</string>
+    <string name="voicenote_minutes_loading">正在加载纪要…</string>
+    <string name="voicenote_minutes_load_failed">纪要加载失败，请重试。</string>
+    <string name="voicenote_minutes_generating_hint">生成可能要几十秒，请稍候。</string>
+    <string name="voicenote_minutes_generated_toast">会议纪要已生成</string>
+    <string name="voicenote_minutes_source_auto">AI 生成</string>
+    <string name="voicenote_minutes_source_manual">手动编辑</string>
+    <string name="voicenote_minutes_topics_title">讨论要点</string>
+    <string name="voicenote_minutes_decisions_title">决议</string>
+    <string name="voicenote_minutes_items_title">待办事项</string>
+    <string name="voicenote_minutes_item_owner">负责人：%1$s</string>
+    <string name="voicenote_minutes_item_due">截止：%1$s</string>
+    <string name="voicenote_minutes_item_built">已建成待办</string>
+    <string name="voicenote_minutes_create_todos">建为待办（%1$d 条）</string>
+    <string name="voicenote_minutes_create_todos_hint">勾选要建的事项；不勾则把全部未建的建为待办。</string>
+    <string name="voicenote_minutes_todos_ok_toast">已建成 %1$d 条待办</string>
+    <string name="voicenote_minutes_todos_partial_toast">部分事项建待办失败，原因见列表</string>
+    <string name="voicenote_minutes_edit_title">编辑会议纪要</string>
+    <string name="voicenote_minutes_field_title">会议标题</string>
+    <string name="voicenote_minutes_field_summary">摘要</string>
+    <string name="voicenote_minutes_field_topics">讨论要点（一行一条）</string>
+    <string name="voicenote_minutes_field_decisions">决议（一行一条）</string>
+    <string name="voicenote_minutes_field_item_title">事项 %1$d 标题</string>
+    <string name="voicenote_minutes_field_item_owner">负责人</string>
+    <string name="voicenote_minutes_error_title">标题必填且不超过 200 字</string>
+    <string name="voicenote_minutes_error_summary">摘要最多 4000 字</string>
+    <string name="voicenote_minutes_error_lines">讨论要点与决议各不超过 30 条，单项不超过 500 字</string>
+    <string name="voicenote_minutes_error_items_count">待办事项最多 50 条</string>
+    <string name="voicenote_minutes_error_item_title">事项标题必填且不超过 200 字</string>
+    <string name="voicenote_minutes_saved_toast">纪要已保存</string>
+    <string name="voicenote_minutes_regenerate">重新生成</string>
+    <string name="voicenote_minutes_regenerate_confirm_title">重新生成纪要？</string>
+    <string name="voicenote_minutes_regenerate_confirm_body">将按当前转写文字重新生成并覆盖现有纪要（包括你手动编辑过的内容），请先确认。</string>
+    <string name="voicenote_minutes_delete_confirm_title">删除这篇纪要？</string>
+    <string name="voicenote_minutes_delete_confirm_body">纪要将删除且不可恢复；已建成的待办不受影响，需要时可重新生成。</string>
+    <string name="voicenote_minutes_deleted_toast">纪要已删除</string>
+
+    <!-- 系统分享入口与快捷入口 -->
+    <string name="share_inbound_prefilled">已带入内容，可编辑后发送</string>
+    <string name="shortcut_main_chat_short">主对话</string>
+    <string name="shortcut_main_chat_long">回到主对话</string>
+    <string name="shortcut_voice_note_short">口述速记</string>
+    <string name="shortcut_voice_note_long">录一段口述速记</string>
+    <string name="shortcut_todo_short">待办</string>
+    <string name="shortcut_todo_long">查看待办</string>
+    <string name="tile_ask_agent">问智能体</string>
+    <string name="share_ignored_recording">正在录音，已忽略本次带入的内容</string>
+    <!-- 桌面小组件（快捷提问 / 速记 / 待办） -->
+    <string name="widget_ask_agent_label">问智能体</string>
+    <string name="widget_ask_agent_description">快捷提问，直达主对话</string>
+    <string name="widget_ask_agent_button">提问</string>
+    <string name="widget_ask_agent_button_long">开始提问</string>
+    <string name="widget_voice_note_label">速记</string>
+    <string name="widget_voice_note_title">口述速记</string>
+    <string name="widget_voice_note_subtitle">点一下开始录音</string>
+    <string name="widget_voice_note_description">一键开始口述速记</string>
+    <string name="widget_voice_note_record_cd">开始速记录音</string>
+    <string name="widget_voice_note_recent_empty">录完的速记会显示在这里</string>
+    <string name="widget_voice_note_untitled">未命名速记</string>
+    <string name="widget_voice_note_time_just_now">刚刚</string>
+    <string name="widget_voice_note_time_minutes_ago">%1$d 分钟前</string>
+    <string name="widget_voice_note_time_hours_ago">%1$d 小时前</string>
+    <string name="widget_voice_note_time_yesterday">昨天</string>
+    <string name="widget_voice_note_time_days_ago">%1$d 天前</string>
+    <string name="widget_todo_label">待办</string>
+    <string name="widget_todo_description">今天到期与已过期的待办</string>
+    <string name="widget_todo_title">待办</string>
+    <string name="widget_todo_new">新建</string>
+    <string name="widget_todo_more">还有 %1$d 项</string>
+    <string name="widget_todo_empty">今天没有待办</string>
+    <string name="widget_todo_placeholder">打开 AgentMate 后显示待办</string>
+    <string name="widget_todo_login_required">请先登录后使用待办</string>
+    <string name="widget_todo_item_check_cd">标记完成</string>
+    <string name="widget_todo_item_check_done_cd">已完成待办</string>
+    <!-- 小组件选择器的静态预览数据（仅预览布局使用，不参与运行时渲染） -->
+    <string name="widget_preview_ask_1">帮我总结今天的日程</string>
+    <string name="widget_preview_ask_2">写一封周报</string>
+    <string name="widget_preview_todo_1">提交周报</string>
+    <string name="widget_preview_todo_time_1">11/28 09:00</string>
+    <string name="widget_preview_todo_2">预约牙医</string>
+    <string name="widget_preview_todo_time_2">11/28 14:30</string>
+    <string name="widget_preview_todo_count">3</string>
+    <string name="widget_preview_todo_more">还有 1 项</string>
+    <!-- 统计页（用量与使用画像） -->
+    <string name="nav_stats">统计</string>
+    <string name="stats_range_7">最近 7 天</string>
+    <string name="stats_range_30">最近 30 天</string>
+    <string name="stats_range_90">最近 90 天</string>
+    <string name="stats_empty_title">这段时间还没有消息</string>
+    <string name="stats_empty_hint">发起对话后，这里会展示你的活跃热力图与常用智能体。</string>
+    <string name="stats_profile_title">使用画像</string>
+    <string name="stats_profile_messages">消息数</string>
+    <string name="stats_profile_conversations">会话数</string>
+    <string name="stats_profile_streak">连续活跃</string>
+    <string name="stats_profile_streak_value">%1$d 天</string>
+    <string name="stats_profile_busiest">最活跃的一天</string>
+    <string name="stats_profile_busiest_value">%1$s（%2$s 条）</string>
+    <string name="stats_busiest_none">还没有活跃的日子</string>
+    <string name="stats_date_md">%1$d月%2$d日</string>
+    <string name="stats_heatmap_title">活跃热力图</string>
+    <string name="stats_heatmap_summary">区间内 %1$d 天有消息，共 %2$s 条</string>
+    <string name="stats_heatmap_range">%1$s 至 %2$s</string>
+    <string name="stats_heatmap_cell">%1$s：%2$s 条消息</string>
+    <string name="stats_weekday_1">周一</string>
+    <string name="stats_weekday_2">周二</string>
+    <string name="stats_weekday_3">周三</string>
+    <string name="stats_weekday_4">周四</string>
+    <string name="stats_weekday_5">周五</string>
+    <string name="stats_weekday_6">周六</string>
+    <string name="stats_weekday_7">周日</string>
+    <string name="stats_hours_title">一天中的活跃时段</string>
+    <string name="stats_weekdays_title">一周分布</string>
+    <string name="stats_hour_label">%1$d 点</string>
+    <string name="stats_agents_title">常用智能体</string>
+    <string name="stats_agents_empty">这段时间还没有和智能体的对话</string>
+    <string name="stats_agent_builtin">内置</string>
+    <string name="stats_agent_unknown">未知智能体</string>
+    <string name="stats_agent_stats">%1$s 条消息 · %2$s 个会话</string>
+    <string name="stats_usage_title">用量与费用</string>
+    <string name="stats_usage_calls">调用次数</string>
+    <string name="stats_usage_tokens">Token 用量</string>
+    <string name="stats_usage_cost">费用</string>
+    <string name="stats_usage_cost_value">%1$s 元</string>
+    <string name="stats_unbilled_hint">其中 %1$d 次调用未计价</string>
+    <string name="stats_trend_title">按天趋势</string>
+    <string name="stats_by_provider">按服务渠道</string>
+    <string name="stats_by_business_type">按业务类型</string>
+    <string name="stats_by_model">按模型</string>
+    <string name="stats_dimension_calls">%1$s 次</string>
+    <string name="stats_share_value">%1$d%%</string>
+    <string name="stats_no_dimension_data">暂无数据</string>
+    <string name="stats_model_unknown">未记录模型</string>
+    <!-- 未记录模型按业务类型加后缀：多条无名行（搜索 / 语音识别…）才分得清 -->
+    <string name="stats_model_unknown_with_type">未记录模型（%1$s）</string>
+    <string name="stats_business_chat">对话</string>
+    <string name="stats_business_embedding">向量</string>
+    <string name="stats_business_rerank">重排序</string>
+    <string name="stats_business_asr">语音识别</string>
+    <string name="stats_business_tts">语音合成</string>
+    <string name="stats_business_search">搜索</string>
+    <string name="stats_business_fetch">抓取</string>
+    <string name="stats_business_ocr">扫描件识别</string>
+    <string name="stats_business_image_generation">图片生成</string>
+    <string name="stats_business_video_generation">视频生成</string>
+    <!-- 对话导出 Word -->
+    <string name="chat_more_menu">更多</string>
+    <string name="chat_export_word">导出 Word</string>
+    <string name="chat_export_share_title">导出对话</string>
+    <string name="chat_export_not_found">会话不存在，无法导出</string>
+    <string name="chat_export_timeout">导出超时，请减少会话内容后重试</string>
+    <!-- 离线缓存：断网时只读最近数据（对话页 / 抽屉 / 全部会话页共用提示条） -->
+    <string name="offline_banner_content">当前离线，显示的是最近的内容</string>
+    <!-- 有网但服务器暂不可达（恢复态）：文案区分 + 提示条带「重试」 -->
+    <string name="offline_banner_server">连不上服务器，显示的是最近的内容</string>
+    <string name="chat_server_busy_banner">服务器繁忙，正在自动重试，显示的是最近的内容</string>
+    <string name="chat_server_busy_stalled">服务器繁忙，请稍后重试</string>
+    <string name="error_network_unreachable">连不上服务器，请检查网络或服务地址后重试</string>
+    <!-- 离线时对话页输入栏的占位说明（输入栏禁用、只读） -->
+    <string name="offline_input_hint">离线中，联网后可以继续对话</string>
+    <string name="chat_busy_input_hint">服务器繁忙，恢复后可以继续对话</string>
+</resources>

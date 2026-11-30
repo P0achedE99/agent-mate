@@ -1,0 +1,185 @@
+# ============================================================
+# AgentMate 生产中间件编排（全新服务器从零上线用）
+#
+# 给「服务器上没有任何现成中间件」的部署用（README-production.md 第零节）；
+# 与 Nucleus 共用已有中间件的部署不需要本文件，按第一节初始化资源即可。
+#
+#   cd /opt/agentmate-middleware && docker compose up -d
+#   docker compose ps                              # 五个服务应 healthy/exited(0)
+#
+# 布局约定（backup.sh 与 systemd 单元按这些默认值工作）:
+#   /opt/agentmate-middleware/compose.yaml   本文件安装后的名字
+#   /opt/agentmate-middleware/.env           口令文件（模板 middleware.env.example，
+#                                            root 600，绝不进版本库）
+#
+# 口令全部经 ${VAR} 从 .env 注入，缺了直接起不来（:? 守卫）；全部端口只绑
+# 127.0.0.1，公网一律走 nginx。数据用命名卷（compose 项目名固定为
+# agentmate-middleware，卷名/容器名不随安装目录名变化）。
+#
+# Compose 语法注意: 容器内 shell 要取环境变量必须写 $${VAR}——写 ${VAR} 会被
+# Compose 在解析编排文件时当宿主变量替换成空（2026-11-30 上线踩过）。
+#
+# MinIO 镜像说明（重要，2026-11-30 上线结论）:
+#   bitnamilegacy/minio 在 Docker Hub 已不可拉取（repository does not exist），
+#   只有事先从别的机器导出的镜像文件能用。本文件因此引用本地标签
+#   agentmate/minio:local 并声明 pull_policy: never（compose up 绝不去拉取）。
+#   另注意: Docker 29 对按摘要拉取的镜像，docker images 显示成 repo:latest，
+#   但按「名字:标签」inspect / tag / save / run 都报 No such image——
+#   必须按镜像 ID 引用（deploy/devdeps.compose.yml 钉的摘要
+#   sha256:451fe6858cb7… 就是这个镜像）。导入步骤见 README-production.md 0.3。
+# ============================================================
+
+name: agentmate-middleware
+
+# 日志轮转：全部服务共用一份配置（json-file，单容器 10MB x 3）
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  # ── PostgreSQL 16 + pgvector ─────────────────────────────
+  # POSTGRES_USER=agentmate 是该实例的超级用户并拥有默认库 agentmate；
+  # pgvector/pgvector 镜像的首次初始化脚本会在默认库里
+  # CREATE EXTENSION IF NOT EXISTS vector（超级用户，无需再手工执行）。
+  postgres:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      POSTGRES_DB: agentmate
+      POSTGRES_USER: agentmate
+      POSTGRES_PASSWORD: "${PG_PASSWORD:?在 .env 里设置 PG_PASSWORD}"
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U agentmate -d agentmate"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ── Redis 7 ──────────────────────────────────────────────
+  # 口令经 --requirepass 注入（写在 command 里就得用 $${...} 让容器内 shell
+  # 自己展开），同时开 AOF 持久化。
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      REDIS_PASSWORD: "${REDIS_PASSWORD:?在 .env 里设置 REDIS_PASSWORD}"
+    command: ["sh", "-c", "exec redis-server --requirepass \"$${REDIS_PASSWORD}\" --appendonly yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a \"$${REDIS_PASSWORD}\" ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── RabbitMQ 3 ───────────────────────────────────────────
+  # 默认用户/密码/vhost 由环境变量在首启时创建，省掉手工 add_user/add_vhost；
+  # 固定 hostname：mnesia 数据目录按节点名（hostname）落盘，不固定的话容器
+  # 重建后数据卷等于作废。
+  rabbitmq:
+    image: rabbitmq:3-management-alpine
+    restart: unless-stopped
+    logging: *default-logging
+    hostname: agentmate-mq
+    environment:
+      RABBITMQ_DEFAULT_USER: agentmate
+      RABBITMQ_DEFAULT_PASS: "${MQ_PASSWORD:?在 .env 里设置 MQ_PASSWORD}"
+      RABBITMQ_DEFAULT_VHOST: agentmate
+    ports:
+      - "127.0.0.1:5673:5672"     # AMQP（后端连接）
+      - "127.0.0.1:15673:15672"   # 管理控制台（仅 127.0.0.1，走 SSH 隧道看）
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+
+  # ── MinIO ────────────────────────────────────────────────
+  # 镜像是 Bitnami 布局（数据在 /bitnami/minio/data，镜像 HOME 不可写），
+  # 覆盖入口为原版 minio 二进制、mc 配置目录指到 /tmp，行为与官方镜像一致。
+  minio:
+    image: agentmate/minio:local
+    pull_policy: never           # Docker Hub 已拉不到该镜像，绝不自动拉取
+    restart: unless-stopped
+    logging: *default-logging
+    entrypoint: ["minio"]
+    command: server /bitnami/minio/data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioroot
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD:?在 .env 里设置 MINIO_ROOT_PASSWORD}"
+      MC_CONFIG_DIR: /tmp/mc
+    ports:
+      - "127.0.0.1:9000:9000"    # S3 API（对外域名 oss.agent-mate.top 反代这里）
+      - "127.0.0.1:9001:9001"    # 控制台（仅 127.0.0.1，走 SSH 隧道看）
+    volumes:
+      - minio_data:/bitnami/minio/data
+    healthcheck:
+      test: ["CMD-SHELL", "mc alias set hc http://127.0.0.1:9000 $$MINIO_ROOT_USER $$MINIO_ROOT_PASSWORD >/dev/null 2>&1 && mc ready hc"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── MinIO 初始化（一次性容器，跑完即退出）─────────────────
+  # 幂等：桶/用户/策略已存在时跳过对应步骤，重复 up 不会报错。
+  # 建私有桶 agentmate + 专用用户 agentmate（只授权该桶，策略 JSON 与
+  # README-production.md 5.3 完全一致）。应用侧 env 填
+  # AGENTMATE_OSS_ACCESS_KEY=agentmate / AGENTMATE_OSS_SECRET_KEY=OSS_USER_PASSWORD。
+  minio-init:
+    image: agentmate/minio:local
+    pull_policy: never
+    restart: "no"                # 一次性容器（"no" 必须带引号，YAML 里裸 no 是假值）
+    depends_on:
+      minio:
+        condition: service_healthy
+    stop_grace_period: 1s
+    environment:
+      MC_CONFIG_DIR: /tmp/mc
+      MINIO_ROOT_USER: minioroot
+      MINIO_ROOT_PASSWORD: "${MINIO_ROOT_PASSWORD:?在 .env 里设置 MINIO_ROOT_PASSWORD}"
+      OSS_USER_PASSWORD: "${OSS_USER_PASSWORD:?在 .env 里设置 OSS_USER_PASSWORD}"
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        mc alias set local http://minio:9000 "$${MINIO_ROOT_USER}" "$${MINIO_ROOT_PASSWORD}"
+        mc mb --ignore-existing local/agentmate
+        mc anonymous set private local/agentmate
+        if mc admin user info local agentmate >/dev/null 2>&1; then
+          echo "用户 agentmate 已存在，跳过创建"
+        else
+          mc admin user add local agentmate "$${OSS_USER_PASSWORD}"
+          mc admin policy attach local agentmate --user agentmate
+        fi
+        cat > /tmp/agentmate-policy.json <<'POLICY'
+        {"Version":"2012-10-17","Statement":[
+          {"Effect":"Allow","Action":["s3:GetObject","s3:PutObject","s3:DeleteObject","s3:AbortMultipartUpload","s3:ListMultipartUploadParts"],"Resource":["arn:aws:s3:::agentmate/*"]},
+          {"Effect":"Allow","Action":["s3:ListBucket","s3:GetBucketLocation","s3:ListBucketMultipartUploads"],"Resource":["arn:aws:s3:::agentmate"]}
+        ]}
+        POLICY
+        if mc admin policy info local agentmate >/dev/null 2>&1; then
+          echo "策略 agentmate 已存在，跳过创建（若用户是本次新建，上面已绑定）"
+        else
+          mc admin policy create local agentmate /tmp/agentmate-policy.json
+          mc admin policy attach local agentmate --user agentmate
+        fi
+        echo "MinIO 初始化完成：私有桶 agentmate + 专用用户 agentmate（只授权该桶）"
+
+volumes:
+  postgres_data:
+  redis_data:
+  rabbitmq_data:
+  minio_data:
