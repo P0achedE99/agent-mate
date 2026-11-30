@@ -186,7 +186,11 @@ function markDone(name: string) {
             {{ t('tools.importPickHint') }}
           </p>
         </div>
-        <p v-if="parsing" class="flex items-center gap-2 text-13 text-fg-secondary">
+        <p
+          v-if="parsing"
+          class="flex items-center gap-2 text-13 text-fg-secondary"
+          data-testid="tool-import-parsing"
+        >
           <Spinner :size="14" />
           {{ t('tools.importParsing') }}
         </p>

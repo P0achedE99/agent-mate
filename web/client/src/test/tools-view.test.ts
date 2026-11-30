@@ -127,7 +127,12 @@ async function pickImportFile(wrapper: ReturnType<typeof mount>, content: string
     configurable: true,
   })
   await fileInput.trigger('change')
-  await new Promise((resolve) => setTimeout(resolve, 0))
+  // FileReader 的 load 事件走宏任务，机器满载时要等不止一轮才触发；trigger 等过
+  // nextTick，「解析中」此时必已上屏（同步路径——体积预检直接拒绝——则从未出现），
+  // 所以等到它消失就是读文件 + 解析全部结束的确定信号，不能只固定等一轮
+  await vi.waitFor(() => {
+    expect(document.querySelector('[data-testid="tool-import-parsing"]')).toBeNull()
+  })
   await flushPromises()
 }
 
