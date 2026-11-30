@@ -187,6 +187,26 @@ printf '#!/bin/sh\nsystemctl reload nginx\n' \
 sudo chmod +x /etc/letsencrypt/renewal-hooks/deploy/reload-nginx.sh
 ```
 
+### 0.7.1 主机防火墙（ufw）
+
+中间件与应用的端口全部只绑在 127.0.0.1，不开防火墙也不会暴露；但云厂商不一定
+提供安全组，所以主机上再开一层 ufw 当第二道保险（云厂商有安全组的，两边都只放
+22 / 80 / 443）。**当前 SSH 会话别关**，开完另开一个窗口确认能登再关旧的：
+
+```bash
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow 22/tcp
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable          # 会问 y 确认；22 已放行，不会把自己锁在外面
+sudo ufw status numbered # 应只有 22 / 80 / 443 三条（v4 与 v6 各一份）
+```
+
+开了之后从外网探测，内部端口应是**超时**（包被丢掉）；若是「连接被拒绝」，说明
+主机上没有防火墙在挡、只是服务没监听那个地址。Docker 发布的端口会绕过 ufw——
+给容器发布端口时一律写 `127.0.0.1:端口:端口`，不要直接发布到 `0.0.0.0`。
+
 ### 0.8 备份脚本与 cron
 
 ```bash
@@ -653,7 +673,8 @@ NO_PROXY` 环境变量，设了也不生效。原因：出站防护（防 SSRF�
 
 ## 六、上线前清单
 
-- 防火墙只放行 80 与 443；18090/18091/中间件端口一律不对公网开放。
+- 防火墙只放行 22（SSH）、80 与 443（ufw 见 0.7.1，云厂商有安全组的同样只放这三个）；
+  18090/18091/中间件端口一律不对公网开放。
   从**外网机器**逐个探测确认应不通（telnet 不通或超时才对；通了就回去
   补防火墙）：
   ```bash
