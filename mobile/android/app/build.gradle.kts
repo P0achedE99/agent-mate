@@ -110,6 +110,14 @@ android {
     }
 }
 
+// Kotlin 字节码目标显式钉在 17，与上面的 compileOptions 一致。不写的话 Kotlin 跟着
+// 「运行 Gradle 的那个 JDK」走，CI 用 JDK 21 跑就会和 Java 目标 17 对不上而直接报错
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
 dependencies {
     // Compose：版本统一由 BOM 管理
     implementation(platform(libs.compose.bom))
