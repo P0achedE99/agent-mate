@@ -7,8 +7,11 @@ import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.OffsetDateTime
+import java.util.TimeZone
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Before
 import org.junit.Test
 
 /**
@@ -18,6 +21,20 @@ import org.junit.Test
 class FinanceFormLogicTest {
 
     private val zone = ZoneId.of("Asia/Shanghai")
+    private var previousTimeZone: TimeZone? = null
+
+    // 回填表单与生成 patch 走的是设备时区，而期望值都按东八区写死；CI 运行器的
+    // 默认时区是 UTC，不钉住的话「12:30+08:00」会回填成本地的 04:30。用完恢复原时区。
+    @Before
+    fun pinDeviceTimeZone() {
+        previousTimeZone = TimeZone.getDefault()
+        TimeZone.setDefault(TimeZone.getTimeZone("Asia/Shanghai"))
+    }
+
+    @After
+    fun restoreTimeZone() {
+        TimeZone.setDefault(previousTimeZone)
+    }
 
     // ---- 金额换算 ----
 
