@@ -16,7 +16,8 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    # 开发主仓（Gitee）用 master，GitHub 公开镜像用 main：两边都要触发
+    branches: [master, main]
   pull_request:
 
 permissions:

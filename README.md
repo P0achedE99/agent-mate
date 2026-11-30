@@ -187,7 +187,7 @@ cd mobile/android
 ./gradlew :app:testDebugUnitTest :app:lintDebug
 ```
 
-三端门禁在 GitHub Actions 上以三个独立作业并行执行（`.github/workflows/ci.yml`，push 到 master 与所有 PR 触发）。
+三端门禁在 GitHub Actions 上以三个独立作业并行执行（`.github/workflows/ci.yml`，push 到主分支（Gitee 的 master / GitHub 镜像的 main）与所有 PR 触发）。
 
 ## 部署
 
