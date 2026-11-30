@@ -74,6 +74,13 @@ fi
 SHORT="$(git rev-parse --short HEAD)"
 SUBJECT="$(git log -1 --format=%s | cut -c1-60)"
 git -C "$WORK" add -A
+# 可执行位：Windows 上 git 看不到文件执行位，快照仓库 add 时会沿用旧索引里的 100644，
+# gradlew 与部署脚本在 Linux 克隆后会 Permission denied；按源仓库索引把 100755 逐一补回
+while IFS= read -r -d '' entry; do
+  [ "${entry:0:6}" = "100755" ] || continue
+  p="${entry#*$'\t'}"
+  [ -e "$WORK/$p" ] && git -C "$WORK" update-index --chmod=+x "$p"
+done < <(git ls-files -s -z)
 if [ -n "${PUBLIC_AUTHOR:-}" ]; then
   AUTHOR_NAME="${PUBLIC_AUTHOR%% <*}"
   AUTHOR_EMAIL="${PUBLIC_AUTHOR#*<}"; AUTHOR_EMAIL="${AUTHOR_EMAIL%>}"
