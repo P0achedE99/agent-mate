@@ -38,8 +38,8 @@ jobs:
       run:
         working-directory: server
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: server/go.mod
           # 作业的默认工作目录是 server/，setup-go 默认到仓库根找 go.sum，需要显式指路才有模块缓存
@@ -64,12 +64,12 @@ jobs:
     name: 网页（冻结安装 / typecheck / lint / 单测）
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
         with:
           # pnpm 版本读 workspace 根 package.json 的 packageManager 字段
           package_json_file: web/package.json
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -98,8 +98,8 @@ jobs:
       run:
         working-directory: mobile/android
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: 21
@@ -120,7 +120,7 @@ jobs:
           # yes 管道被 sdkmanager 提前关闭会以 141 退出，属正常，许可是否齐全以下面的安装为准
           yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
           "$SDKMANAGER" "platforms;android-36" "platform-tools"
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
       - name: 单元测试与 Lint
         # --stacktrace 只在失败时输出，用来看到插件/依赖解析失败时真正缺的那个构件
         run: ./gradlew :app:testDebugUnitTest :app:lintDebug --no-daemon --console=plain --stacktrace
