@@ -118,10 +118,11 @@ func TestF2FinalStateAtDoneStopped(t *testing.T) {
 	if code, _, _ := h.postJSON(t, http.MethodPost, "/api/v1/conversations/"+conv+"/stop", `{}`); code != http.StatusOK {
 		t.Fatalf("停止应 200，得到 %d", code)
 	}
-	model.mu.Lock()
-	close(model.release)
-	model.mu.Unlock()
-
+	// 这里不能 close(release)：运行器在独立 goroutine 里把停止信号转成运行
+	// ctx 的取消，与测试的放行存在调度竞争，放行先到时假模型会按正常结束
+	// 返回，结束原因落成 stop 而非 cancelled（CI 偶发失败的根因）。挂起的
+	// 假模型只由取消唤醒并返回 ctx.Err()——真实模型被停止时正是这个行为，
+	// 与 trace_test.go 的 TestStreamTraceStopped 写法一致。
 	frames := stream.readUntil(t, "message.done")
 	done := frames[len(frames)-1]
 	if done.Name != "message.done" {

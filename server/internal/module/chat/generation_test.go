@@ -489,13 +489,13 @@ func TestStreamStopGeneration(t *testing.T) {
 		return d.MessageID
 	}()
 
-	// 停止：模型还挂着，先停再放行
+	// 停止：模型还挂着。不能 close(release)——运行器在独立 goroutine 里把
+	// 停止信号转成运行 ctx 的取消，与放行存在调度竞争，放行先到时假模型会
+	// 按正常结束返回，结束原因落成 stop 而非 cancelled；挂起的假模型只由
+	// 取消唤醒并返回 ctx.Err()
 	if code, _, _ := h.postJSON(t, http.MethodPost, "/api/v1/conversations/"+conv+"/stop", `{}`); code != http.StatusOK {
 		t.Fatalf("停止应 200，得到 %d", code)
 	}
-	model.mu.Lock()
-	close(model.release)
-	model.mu.Unlock()
 
 	all := stream.readUntil(t, "message.done")
 	done := all[len(all)-1]

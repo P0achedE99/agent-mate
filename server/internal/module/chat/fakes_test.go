@@ -1609,10 +1609,21 @@ func (m *fakeModel) ChatStream(ctx context.Context, msgs []llmtypes.Message, _ l
 		emit(ev)
 	}
 	if block {
+		// 真实模型的流式读取在 ctx 取消后必然返回取消错误，即使“放行”恰好
+		// 同时就绪也不会再正常返回；select 对两个就绪通道是随机二选一，若
+		// 选中 release 会把已受理的停止谎报成正常结束（finish_reason=stop），
+		// 所以放行前后都要先看取消
+		if err := ctx.Err(); err != nil {
+			return &m.usage, err
+		}
 		select {
 		case <-ctx.Done():
 			return &m.usage, ctx.Err()
 		case <-m.release:
+			// 挂起期间停止可能已受理（ctx 已取消），放行后同样按取消返回
+			if err := ctx.Err(); err != nil {
+				return &m.usage, err
+			}
 		}
 	}
 	if m.err != nil {

@@ -9,8 +9,10 @@
 #   android：JDK 21（temurin）跑构建——AGP 8.13.2 官方要求 JDK 17 起步，Gradle 8.13 自 8.5
 #            起支持 Java 21 运行时，Kotlin 2.2.21 兼容 JDK 21；项目字节码目标仍是 Java 17
 #            （mobile/android/app/build.gradle.kts 的 source/targetCompatibility）。
-#            compileSdk 36 所需 SDK 包与许可由 setup-android 处理；Gradle wrapper 8.13 的
-#            distributionUrl 指向腾讯镜像，GitHub runner 可公网直连，下载由 setup-gradle 缓存。
+#            compileSdk 36 所需 SDK 包与许可由「安装 SDK 组件」步骤直接调运行器自带的
+#            sdkmanager 处理（第三方 action setup-android 的 v3 会去装已下架的 tools 包而失败）；
+#            Gradle wrapper 8.13 的 distributionUrl 指向腾讯镜像，GitHub runner 可公网直连，
+#            下载由 setup-gradle 缓存。
 
 name: CI
 
@@ -40,6 +42,8 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: server/go.mod
+          # 作业的默认工作目录是 server/，setup-go 默认到仓库根找 go.sum，需要显式指路才有模块缓存
+          cache-dependency-path: server/go.sum
       - name: 构建
         run: go build ./...
       - name: 静态检查
@@ -48,7 +52,13 @@ jobs:
       - name: 格式检查
         run: test -z "$(gofmt -l .)"
       - name: 单元测试
-        run: go test ./... -count=1
+        # 失败时把失败的测试名与断言行提升为步骤标注（公开接口可直接读到），便于不登录就定位
+        run: |
+          if ! go test ./... -count=1 2>&1 | tee /tmp/gotest.log; then
+            grep -E '^(--- FAIL|FAIL|panic:)|^\s+\S+_test\.go:[0-9]+:' /tmp/gotest.log \
+              | sort -u | head -n 60 | sed 's/^/::error title=Go 测试失败::/'
+            exit 1
+          fi
 
   web:
     name: 网页（冻结安装 / typecheck / lint / 单测）
@@ -93,7 +103,23 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
+      # GitHub 的 ubuntu 运行器自带 Android SDK（ANDROID_HOME 下已有 cmdline-tools 与 sdkmanager），
+      # 这里只补 compileSdk 36 的平台包并接受许可；build-tools 等其余组件缺什么由 AGP 自动下载
+      - name: 安装 SDK 组件（运行器自带 sdkmanager）
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            # 多个版本的 cmdline-tools 并存时取通配到的第一个，不走 ls | head（pipefail 下怕 SIGPIPE）
+            for c in "$SDK_ROOT"/cmdline-tools/*/bin/sdkmanager; do SDKMANAGER="$c"; break; done
+          fi
+          [ -x "$SDKMANAGER" ] || { echo "找不到 sdkmanager（ANDROID_HOME=$SDK_ROOT）"; exit 1; }
+          echo "sdkmanager: $SDKMANAGER"
+          # yes 管道被 sdkmanager 提前关闭会以 141 退出，属正常，许可是否齐全以下面的安装为准
+          yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          "$SDKMANAGER" "platforms;android-36" "platform-tools"
       - uses: gradle/actions/setup-gradle@v4
       - name: 单元测试与 Lint
         run: ./gradlew :app:testDebugUnitTest :app:lintDebug --no-daemon --console=plain

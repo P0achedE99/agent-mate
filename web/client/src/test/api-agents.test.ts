@@ -234,7 +234,9 @@ describe('文件接口与契约对照', () => {
     // 文件名优先 filename*（与导出 Word 同一解析）；响应体按 Blob 返回
     // （jsdom 环境下测试桩边界会把 Blob 序列化，字节级校验放在组件层）
     expect(filename).toBe('生成图.png')
-    expect(out).toBeInstanceOf(Blob)
+    // 跨 realm 安全：响应体由运行时的 fetch 实现产生（Node 的 Blob），而测试全局的
+    // Blob 来自 jsdom，instanceof 在 Node 22 上会判否（CI 偶发失败点），改用类型标签判断
+    expect(Object.prototype.toString.call(out)).toBe('[object Blob]')
     expect(out.type).toBe('image/png')
     expect(out.size).toBeGreaterThan(0)
   })
