@@ -3,6 +3,7 @@
 # 在 Windows 上重新克隆会把所有文本文件换成 CRLF。
 * text=auto eol=lf
 
-# 公开镜像仓库不带内部台账：scripts/publish-github.sh 用 git archive 导出快照，
-# 这里的 export-ignore 让 docs/handoff/ 不进入 GitHub（gitee 主仓照常保留）。
-docs/handoff/** export-ignore
+# 公开镜像仓库不带内部文档：scripts/publish-github.sh 用 git archive 导出快照，
+# 这里的 export-ignore 让整个 docs/（需求、规划书、问题清单、交接台账）都不进入 GitHub
+# （gitee 主仓照常保留）；README 页首引用的品牌 Logo 由发布脚本单独放回快照。
+docs/** export-ignore

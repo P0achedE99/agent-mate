@@ -3,8 +3,8 @@
 # 发布「干净公开仓库」到 GitHub（镜像仓库，不带开发历史）
 #
 # 做什么：从当前提交（HEAD）导出一份快照（git archive，遵守 .gitattributes 的
-#   export-ignore —— docs/handoff/ 内部台账不进入公开仓库），替换许可与 README
-#   里的占位符，在指定目录里初始化一个全新的仓库（单提交，不带 gitee 历史），
+#   export-ignore —— 整个 docs/ 内部文档不进入公开仓库，只放回 README 页首引用的品牌 Logo），
+#   替换许可与 README 里的占位符，在指定目录里初始化一个全新的仓库（单提交，不带 gitee 历史），
 #   可选推送到 GitHub。再次运行 = 在公开仓库上追加一个「快照」提交。
 #
 # 用法：
@@ -54,10 +54,20 @@ fi
 # 2) 用当前提交的快照覆盖工作树（保留 .git）
 find "$WORK" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 git archive HEAD | tar -x -C "$WORK"
-# export-ignore 只在 .gitattributes 已随提交入库时才对 git archive 生效；这里再兜底删一次
-rm -rf "$WORK/docs/handoff"
+# 公开仓库只保留 README 页首引用的品牌 Logo；需求、规划书、问题清单、交接台账等
+# 内部文档一律不出去。export-ignore 只在 .gitattributes 已随提交入库时才对 git archive
+# 生效，所以这里不依赖它：整个 docs/ 清掉，再从当前提交单独取出 Logo
+LOGO="docs/branding/export/web/icon-256.png"
+rm -rf "$WORK/docs"
+mkdir -p "$WORK/$(dirname "$LOGO")"
+git show "HEAD:$LOGO" > "$WORK/$LOGO"
 [ -f "$WORK/LICENSE" ] || die "快照里没有 LICENSE，中止"
-[ ! -e "$WORK/docs/handoff" ] || die "快照里仍有 docs/handoff，中止"
+extra_docs="$(find "$WORK/docs" -type f ! -path "$WORK/$LOGO")"
+[ -z "$extra_docs" ] || die "快照里仍有 docs 文件，中止：$extra_docs"
+# README 等公开文件不得再链接内部文档（链接过去也是死链）
+if grep -rn -E '\]\((\.\./)*docs/[^)]+\.md\)' "$WORK" --include='*.md' --exclude-dir=.git; then
+  die "公开仓库里有文件仍在链接 docs/ 下的文档，中止"
+fi
 
 # 3) 替换占位符（值里的 & \ / 需要 sed 转义）
 esc() { printf '%s' "$1" | sed -e 's/[\\/&]/\\&/g'; }

@@ -103,7 +103,7 @@ agentmate/
 │   └── packages/design-tokens/  #   设计令牌包
 ├── mobile/android/         # 安卓客户端（Kotlin + Jetpack Compose）
 ├── deploy/                 # 开发依赖 compose、生产部署、systemd、nginx、脚本
-├── docs/                   # 需求、规划书；docs/branding/ 为品牌资源
+├── docs/                   # 品牌资源；需求、规划书等内部文档不对外发布
 └── scripts/                # 品牌素材导出等脚本
 ```
 
@@ -202,8 +202,6 @@ cd mobile/android
 
 | 文档 | 内容 |
 |---|---|
-| [docs/需求.md](docs/需求.md) | 做什么：已确认的需求、范围与验收口径 |
-| [docs/规划书.md](docs/规划书.md) | 怎么做：技术选型、架构与里程碑 |
 | [server/api/openapi.yaml](server/api/openapi.yaml) | 接口契约（唯一来源，动接口先改它） |
 | [deploy/README-production.md](deploy/README-production.md) | 生产部署（二进制 + systemd + nginx） |
 | [deploy/compose/README.md](deploy/compose/README.md) | 单机 Docker Compose 部署 |
